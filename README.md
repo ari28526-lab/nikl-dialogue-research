@@ -24,6 +24,8 @@
 
 ## 어디서 시작하나
 
+- 완료한 작업·미완성 작업·다음 순서: [2026-12-05 연구 현황 HTML](outputs/reports/project_status_20261205.html)
+- 코드·근거·결과물 위치: [프로젝트 폴더 안내](docs/PROJECT_FOLDERS.md)
 - 배포 범위·D: 인계·코드 재현: [RELEASE.md](RELEASE.md)
 - 프로그램을 모르는 독자를 위한 안내: [비전공자용 HTML](outputs/reports/stage1_distribution_guide_for_nontechnical_readers_20260819.html)
 - 문서 색인: [docs/README.md](docs/README.md)

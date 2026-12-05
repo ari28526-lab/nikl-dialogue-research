@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="2026년 12월 5일 기준 한국어 일상대화 말뭉치 연구의 완료 범위, 미완성 작업, 다음 순서">
+  <title>한국어 일상대화 말뭉치 연구 현황 · 2026-12-05</title>
+  <style>
+    :root { color-scheme: light; --ink: #182a2b; --muted: #4a6061; --line: #d2dfdb; --paper: #f3f6f4; --accent: #0b6254; }
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: 1rem; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.7 system-ui, "Malgun Gothic", sans-serif; word-break: keep-all; overflow-wrap: anywhere; }
+    a { color: var(--accent); text-underline-offset: .18em; }
+    a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+    .wrap { width: min(100% - 2rem, 68rem); margin-inline: auto; }
+    header { padding: 3rem 0 2.1rem; background: #163a36; color: #f1faf6; }
+    header p { margin: .55rem 0; max-width: 58rem; }
+    h1 { margin: .2rem 0 .8rem; font-size: clamp(1.75rem, 5.5vw, 3.15rem); line-height: 1.22; letter-spacing: -.04em; }
+    nav ul { display: flex; gap: .65rem 1.4rem; flex-wrap: wrap; margin: 1.15rem 0 0; padding: 0; list-style: none; }
+    nav a { color: #dcf7ea; }
+    main { padding: 1.2rem 0 3rem; }
+    section { margin-block: 1.85rem; }
+    h2 { font-size: 1.6rem; margin: 0 0 .65rem; border-bottom: 1px solid var(--line); padding-bottom: .35rem; }
+    h3 { font-size: 1.02rem; margin: 0 0 .35rem; }
+    p { margin: .45rem 0 .75rem; }
+    .metrics, .cards { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+    .cards { margin-top: .75rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+    .metric, article { border: 1px solid var(--line); background: white; border-radius: .75rem; padding: 1rem; }
+    .metric strong { display: block; color: var(--accent); font-variant-numeric: tabular-nums; font-size: 1.75rem; line-height: 1.25; }
+    .metric span, .detail, caption { color: var(--muted); }
+    article p:last-child { margin-bottom: 0; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: .65rem; background: white; }
+    table { width: 100%; border-collapse: collapse; }
+    caption { text-align: left; padding: .65rem .75rem; }
+    th, td { text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); padding: .6rem .75rem; }
+    thead { background: #e5f1ec; }
+    tbody tr:last-child > * { border-bottom: 0; }
+    .numbers :is(th, td):not(:first-child) { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    ol, ul { padding-inline-start: 1.5rem; }
+    li { margin: .35rem 0; }
+    .next li { padding: 0 0 .6rem .25rem; }
+    .next strong { display: block; }
+    code { font: .88em ui-monospace, Consolas, monospace; }
+    @media print {
+      body, header { background: white; color: black; }
+      .wrap { width: 100%; }
+      header, main { padding: .35rem 0; }
+      nav { display: none; }
+      article, tr, .metric, .next li { break-inside: avoid; }
+      h2, h3 { break-after: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <p><time datetime="2026-12-05">2026년 12월 5일</time> 기준</p>
+      <h1>한국어 일상대화 말뭉치 연구 현황</h1>
+      <p>서울·모두·AI Hub 빈도 사전 초판과 조회 화면을 검증했다. 다음 단계는 사전에서 예시 어휘의 빈도를 대조해 실제 청취 표본을 정하는 일이다.</p>
+      <nav aria-label="보고서 목차">
+        <ul>
+          <li><a href="#completed">완료</a></li>
+          <li><a href="#frequency">빈도 사전</a></li>
+          <li><a href="#unfinished">미완성·보류</a></li>
+          <li><a href="#next">다음 순서</a></li>
+          <li><a href="#files">파일과 근거</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section id="completed" aria-labelledby="completed-title">
+      <h2 id="completed-title">완료한 작업</h2>
+      <div class="metrics">
+        <div class="metric"><strong>4,286,046</strong><span>모두 2020–2025 r3 정렬 발화 · 독립 QC 통과</span></div>
+        <div class="metric"><strong>20,651,809</strong><span>AI Hub 형태소 분석 완료 장부의 전사 행</span></div>
+        <div class="metric"><strong>1,526,446</strong><span>음절 v6에서 전체 경계를 새로 반영한 어절</span></div>
+      </div>
+      <div class="cards">
+        <article>
+          <h3>6개년 자료 구축과 검토 도구</h3>
+          <p>형태소 검색층과 발화 ID 회계, MFA r3 6-tier TextGrid를 구축했다. 일곱 음운현상의 검토 묶음과 근거 조회, 판단 이력을 남기는 기능을 마련했다.</p>
+          <p><a href="../../docs/releases/20260818_six_year_infrastructure_closeout/README.md">6개년 자료 구축 결과</a></p>
+        </article>
+        <article>
+          <h3>바른 분석판과 빈도 감사</h3>
+          <p>서울·모두 바른 3.3의 기본 분석과 보강, 공통 출현 자료 B1과 빈도 회계 B2를 검증했다. 3.4.0 재분석판의 조회와 버전 관리도 정리했다. 이번 세 말뭉치 빈도표의 서울·모두 입력은 감사된 3.3 B2다.</p>
+          <p><a href="../../docs/decisions/RESULT_resumable_frequency_audit_20261021.md">B2 전수 감사</a> · <a href="../../docs/decisions/RESULT_bareun340_reanalysis_closeout_20261107.md">3.4.0 재분석 결과</a></p>
+        </article>
+        <article>
+          <h3>AI Hub 분석과 복원</h3>
+          <p>대화 전사 10개 자료의 70개 샤드 처리를 완료했다. 최종 DB와 실행 정보 112파일을 복원하고 표본 결과를 대조했다. 원격의 추가 백업 77조각은 이름과 크기를 전수 대조했다.</p>
+        </article>
+        <article>
+          <h3>음절 보완판과 운율 검토 준비</h3>
+          <p>음절 v6의 전체 경계 후보를 반영하고 모음핵만 얻은 2,841,215어절은 별도 티어에 보존했다. 통합 운율 보완 후 17,396소스와 5,866,065접점을 재감사했다. 연구자 검토는 8건 파일럿, 64건 조정 표본, 808건 준비 묶음으로 이어진다.</p>
+          <p><a href="../../docs/decisions/DECISION_syllable_improvement_v4_20261116.md">음절 보완의 기반 결정</a> · <a href="../../config/prosody_review_contract.v2.json">운율 검토 계약</a></p>
+        </article>
+        <article>
+          <h3>12월 참고문헌 반입</h3>
+          <p>읽기 대기 16건을 대조해 신규 PDF 8개를 반입하고 동일 파일 8개를 중복 보관했다. 이향원 발표와 송인성 토론문 16쪽을 발췌해 원문과 대조했다. 신규 PDF의 Readray 원본 처리를 완료했다.</p>
+          <p><a href="../../docs/decisions/RESULT_literature_intake_20261202.md">반입 목록과 검증 범위</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section id="frequency" aria-labelledby="frequency-title">
+      <h2 id="frequency-title">세 말뭉치 빈도 사전 초판</h2>
+      <div class="table-wrap" tabindex="0" aria-label="말뭉치별 출현 빈도 표">
+        <table class="numbers">
+          <caption>단위별 전체 출현수. 복합 구성 후보는 어휘 단어 출현에 포함된다.</caption>
+          <thead><tr><th scope="col">말뭉치</th><th scope="col">형태소</th><th scope="col">어휘 단어</th><th scope="col">복합 구성 후보</th><th scope="col">표면 어절</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">서울</th><td>406,349</td><td>239,347</td><td>12,647</td><td>234,401</td></tr>
+            <tr><th scope="row">모두</th><td>52,086,207</td><td>28,832,355</td><td>1,608,751</td><td>27,646,899</td></tr>
+            <tr><th scope="row">AI Hub</th><td>274,213,128</td><td>149,716,163</td><td>8,472,913</td><td>140,142,688</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>AI Hub는 완료 장부의 20,651,809행을 확인했고, 분석 결과가 저장된 20,629,128행에서 빈도를 셌다. 비교표는 동형이의어 합산 빈도를 표시한다. 서울·모두의 상세 화면에서는 기존 기계 연결 Group ID와 미연결 수를 함께 확인할 수 있다.</p>
+      <p><a href="../../docs/decisions/METHOD_three_corpus_frequency_20261202.md">집계 방법과 해석 범위</a> · <a href="../../docs/WORKFLOW_frequency_review_web.md">서울·모두 빈도에서 문맥 검토로 이어가는 방법</a></p>
+    </section>
+
+    <section id="unfinished" aria-labelledby="unfinished-title">
+      <h2 id="unfinished-title">미완성·보류 작업</h2>
+      <div class="table-wrap" tabindex="0" aria-label="미완성 작업과 남은 판단 표">
+        <table>
+          <thead><tr><th scope="col">작업</th><th scope="col">남은 확인과 결정</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">현상별 청취·통계 분석</th><td>현상별 적격 사례와 비교군을 확정해야 한다. ㄴ 삽입은 중심 질문, 주 말뭉치, 고유명사 범위, 주 빈도 단위와 표본 수를 정해야 한다.</td></tr>
+            <tr><th scope="row">운율·표면 실현</th><td>청취로 경계와 실현을 판정하고 평가 기준을 확정한다. 자동 실현 분석은 오프라인 준비 단계까지 마쳤으며 실제 음성 성능 검증, 전수 추론과 실현율 산출이 남았다.</td></tr>
+            <tr><th scope="row">음절 v6</th><td>전체 경계 미정 2,954,757어절이 남았다. 모음핵만 대응한 어절도 이 수에 포함한다. 기본 조회는 v4이며 v6 채택 범위는 실제 분석 표본에서 검토한다.</td></tr>
+            <tr><th scope="row">동형이의어</th><td>표적 분절과 품사부터 확인한 뒤 필요한 출현의 Group ID를 판정한다. 모두 말뭉치의 유료 일괄 의미분석은 필요 시 연구별로 다룬다. <a href="../../docs/decisions/DECISION_modu_bareun_wsd_on_demand_20261023.md">운영 결정</a></td></tr>
+            <tr><th scope="row">문헌 노트·복구 검증</th><td>신규 PDF의 개별 Readray 노트 생성은 승인 대기다. 백업의 캐시를 배제한 원격 내용 해시 전수검사와 실제 Colab 복구 실행은 미검증이다.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="next" aria-labelledby="next-title">
+      <h2 id="next-title">앞으로 할 일</h2>
+      <ol class="next">
+        <li><strong>빈도 사전에서 예시 어휘를 대조한다.</strong>후보와 대조 어휘의 집계 단위·품사를 맞추고, 세 말뭉치의 원빈도와 백만 단위당 빈도를 표로 남긴다. 말뭉치별로 청취 가능한 표본 규모를 가늠한다.</li>
+        <li><strong>첫 청취 파일럿의 비교군을 구성한다.</strong>이미 확인한 어절 간 경음화 양순·치경 후보(서울 4건, 모두 22건)의 음성과 문맥을 확인한다. 기저 평음·경음 대조군을 맞춰 K-ToBI 단서와 분절 실현을 각각 기록한다.</li>
+        <li><strong>파일럿 판정과 제외 기준을 확정한다.</strong>불일치, 명확한 경계, 애매한 접점과 음성 결측을 구분한다. ㄴ 삽입의 질문·대상 범위·빈도 단위·표본 수는 첫 적격성 검토 결과를 보고 정한다.</li>
+        <li><strong>판정 기준을 충족한 현상부터 분석 범위를 넓힌다.</strong>표본으로 자동 판정 성능을 확인한 뒤 전수 추론 여부를 결정한다. 필요한 의미 판정과 국소 경계 수정은 같은 출현에 연결한다.</li>
+      </ol>
+    </section>
+
+    <section id="files" aria-labelledby="files-title">
+      <h2 id="files-title">파일과 근거</h2>
+      <p><a href="../../docs/PROJECT_FOLDERS.md">프로젝트 폴더 안내</a>에서 코드, 연구 결정, 최종 결과, 검토 자료의 위치를 찾을 수 있다. 12월 연구 작업 스냅샷은 <code>cbe6697</code>에 보존했다.</p>
+      <p class="detail">빈도 사전 실데이터와 읽기 안내는 로컬 <code>outputs/three_corpus_frequency_20261202/</code>, 음절 v6 검증은 로컬 <code>outputs/reviews/syllable_v6_20261116/</code>, AI Hub 최종 백업 검증은 로컬 <code>outputs/reports/aihub_final_backup_20261124/</code>에 있다. 이 HTML은 12월 5일에 완료 기록을 대조해 정리한 스냅샷이다.</p>
+    </section>
+  </main>
+</body>
+</html>
