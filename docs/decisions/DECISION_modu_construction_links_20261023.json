@@ -1,0 +1,8 @@
+{
+  "user_words": "ㅇㅋ 다만 게 하다 구문이라는 구성이라는 것도 표시해두면 좋을듯",
+  "status": "user_approved_review_method",
+  "principle": "Retain minimal morphemes while linking construction pattern, actual realization, target POS and contraction mapping.",
+  "scope": "POS-015-round-02: -ge hada construction; future reviewed constructions can use the same separate annotation axis.",
+  "source_rewriting": false,
+  "automatic_propagation": false
+}

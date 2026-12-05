@@ -1,0 +1,15 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>서울·모두 사용 빈도</title><link rel="stylesheet" href="/frequency.css"><script defer src="/frequency.js"></script></head><body>
+<header><strong>서울 · 모두 대화 말뭉치</strong><nav><a href="/manual" target="_blank">사용 설명서</a><a href="/prosody" target="_blank">운율구 작업 프롬프트</a></nav></header>
+<main><h1>사용 빈도와 동형이의어 검토</h1><p id="scope">전체 빈도표를 불러오는 중입니다.</p>
+<section class="controls"><label>말뭉치<select id="corpus"><option value="modu">모두의 말뭉치</option><option value="seoul">서울 코퍼스</option></select></label>
+<label>분석 기본형<input id="q" type="search" placeholder="예: 말, 먹"></label><label>품사 코드<input id="pos" placeholder="예: NNG" size="9"></label><label class="check"><input type="checkbox" checked id="amb">동형이의어 후보만</label></section>
+<div class="layout"><section><div class="headline"><h2>전체 형태·품사 빈도표</h2><span id="count"></span></div>
+<div class="scroll"><table><thead><tr><th>기본형 · 품사</th><th>원빈도</th><th>백만 형태소당</th><th>Group 후보</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="actions"><button id="prev">이전 목록</button><button id="next">다음 목록</button></div></section>
+<aside><h2 id="word">검토할 기본형 선택</h2><p id="desc">왼쪽 표에서 기본형을 누르면 출현별 판단 현황과 검토 시작 버튼이 열립니다.</p><div id="panel" hidden><p id="stats"></p><ul id="groups"></ul>
+<label>시작할 출현 번호<input type="number" min="1" id="start" value="1"></label><p><a id="open" class="primary" href="#">발화 검토 시작</a></p>
+<button id="savePacket">다른 PC용 묶음 저장…</button><p>폴더 선택 창에서 Dropbox → 동형이의어 검토 → 검토묶음을 선택하세요.</p><p id="saveStatus" role="status"></p></div><hr>
+<a id="resume" hidden>마지막 검토 묶음 이어보기</a><h2>다른 PC에서 검토하기</h2>
+<p>다른 PC의 파일 탐색기에서 <strong>Dropbox → 동형이의어 검토 → 검토묶음</strong>을 열고 원하는 HTML을 Edge나 Chrome으로 여세요.</p>
+<p>이전에 저장한 답변이 있으면 불러오세요. 작업을 마칠 때 <strong>답변 파일 저장</strong>을 눌러 <strong>동형이의어 검토 → 답변</strong>에 JSON을 보관하세요.</p>
+<h2>다른 PC의 답변 반영</h2><p>Dropbox 동기화 후 아래에서 답변 폴더의 JSON을 선택하세요.</p><input type="file" id="answers" accept=".json"><p id="importResult" role="status"></p></aside></div><p id="msg" role="status"></p></main></body></html>

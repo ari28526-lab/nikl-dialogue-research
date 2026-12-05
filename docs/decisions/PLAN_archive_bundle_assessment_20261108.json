@@ -1,0 +1,29 @@
+{
+  "date": "2026-11-08",
+  "status": "independent_pilot_passed_production_unchanged",
+  "user_scope": "진행을 유지하면서 실제 복사 속도 재측정과 검증 가능한 묶음 보관 단축 방식을 검토한다.",
+  "evidence": "outputs/reports/layered_upgrade_340_20261108/bundle_pilot.json",
+  "pilot": {
+    "sample_files": 129,
+    "raw_bytes": 6807222,
+    "archive_bytes": 1514074,
+    "individual_copy_SHA_seconds": 14.166,
+    "bundle_write_SHA_seconds": 1.582,
+    "bundle_restore_SHA_seconds": 6.489,
+    "pack_speedup": 8.95,
+    "relative_paths_and_payload_SHA_preserved": true,
+    "sample_is_not_whole_release_benchmark": true
+  },
+  "before_any_production_switch": [
+    "완료된 원본 목록을 기준으로 파일·바이트·SHA·빈 폴더·시간 메타데이터 전체 계약을 고정한다.",
+    "묶음을 작은 재개 가능한 shard로 나누고 완료 영수증과 독립 전체 재읽기 검증을 구현한다.",
+    "현재 조회에 필요한 파일은 실제 경로에서 계속 열리도록 보장하고 구버전 비활성 자료의 보관 경로 대응을 등록한다.",
+    "기존 연구자 판단·3.4 검색·검토 표본과 구버전 근거 조회의 호환성을 실제 자료로 검증한다.",
+    "검증된 보관본·복원 가능성·조회 연결이 모두 확보되기 전에는 F 원본을 정리하지 않는다.",
+    "실행 중인 기존 배치 코드는 수정하지 않는다. 전환은 검증된 별도 진입점에서 수행한다."
+  ],
+  "rate_observer": "outputs/reports/layered_upgrade_340_20261108/bareun32_copy_rate.json",
+  "current_archival_runner_continues": true,
+  "current_prosody_runner_continues": true,
+  "source_files_deleted_by_pilot": false
+}

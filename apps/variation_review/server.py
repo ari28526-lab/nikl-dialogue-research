@@ -106,7 +106,15 @@ class Store:
                 candidates=len(self.candidates(card)),proposal=bool(proposal),flags=card.get('evidence_flags',[]),
                 state=e,content_hash=card['content_hash']))
         with self.connect() as c: prefs=dict(c.execute('SELECT key,value FROM preferences'))
-        return dict(cards=items,legacy_hash=lh,dataset_hash=self.dataset_hash,legacy_count=len(active),
+        frequency = self.data.get('frequencies')
+        extra = {}
+        if frequency:
+            index = {(r['lemma'],r['pos']):r for r in frequency['rows']}
+            for item in items:
+                item['corpus'] = self.cards[item['id']].get('corpus','modu')
+                item['frequency'] = index[item['lemma'],item['pos']]
+            extra['frequency_scope'] = frequency['totals']
+        return dict(cards=items,legacy_hash=lh,dataset_hash=self.dataset_hash,legacy_count=len(active),**extra,
             scope=self.data['scope'],issues=self.data.get('issues',[]),preferences=prefs,pos_labels=POS,demo=self.demo,
             comparison_cards=self.data.get('comparison_cards',0))
 
@@ -197,6 +205,8 @@ class Store:
                         if decision['pos'] not in allowed or decision['morphology_confirmed'] is not True:raise Problem(400,'표적 품사를 확인하세요. 새 분절·다른 품사는 보류 메모로 남겨 재연결해야 합니다.')
                         entry_pos={e.get('pos') for e in candidates[group].get('entries',[])}
                         expected={'NNG':{'명사'},'NNP':{'명사'},'NNB':{'명사','의존 명사'},'VV':{'동사'},'VA':{'형용사'}}.get(decision['pos'],set())
+                        if self.cards[oid].get("applicable_dictionary_pos") is not None:
+                            expected=set(self.cards[oid]["applicable_dictionary_pos"])
                         if not entry_pos.intersection(expected):raise Problem(400,'선택한 품사와 사전 Group이 맞지 않습니다. 보류 후 재검토하세요.')
                     else:
                         decision['group_id']=None
@@ -223,8 +233,8 @@ class Store:
         return dict(schema='variation_review_overlay_export.v1',dataset_hash=self.dataset_hash,exported_at=now(),
             original_ledger_unchanged=True,states=self.states(),events=events,model_proposals=proposals)
 
-def handler(store,hosts):
-    session=secrets.token_urlsafe(32)
+def handler(store,hosts,session=None):
+    session=session or secrets.token_urlsafe(32)
     class Handler(BaseHTTPRequestHandler):
         def log_message(self,*args): pass
         def reply(self,obj,code=200):

@@ -1,0 +1,12 @@
+{
+  "schema": "modu_review_grouping_runtime_policy.v1",
+  "scope": "모두 검토 그룹핑 전용 실행기",
+  "storage_floor_gib": 20,
+  "planning_multiplier": 1.5,
+  "minimum_free_physical_memory_gib": 1,
+  "backup_completion_required": true,
+  "authority": "사용자 2026-10-23: 저장 공간 여유 기준 완화, 메모리 기준 유지",
+  "change": "F 최소 여유 공간만 35 GiB에서 20 GiB로 변경한다. 예상 저장량 1.5배 여유·물리 메모리 1 GiB·백업 우선순위는 유지한다.",
+  "canonical_full_runner": "scripts/python/run_modu_review_grouping.py",
+  "frozen_grouping_module": "scripts/python/modu_review_grouping.py"
+}

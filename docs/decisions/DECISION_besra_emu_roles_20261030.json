@@ -1,0 +1,33 @@
+{
+  "date": "2026-10-30",
+  "authority": "사용자: Besra와 EMU의 차이 및 현재 활용 방향을 기록",
+  "status": "workflow_roles_recorded",
+  "decision": "기존 검색층과 출현별 장부를 유지하며 Besra를 선택 사례의 청취·관찰·메모에 활용한다. EMU는 계층 주석 검색과 음향 궤적 추출 수요가 커질 때 비교할 후보로 둔다.",
+  "comparison_scope": "Besra와 EMU-SDMS 전체를 비교한다. EMU-webApp은 EMU-SDMS의 주석 편집 화면이며 단독 사용도 가능하다.",
+  "roles": {
+    "Besra": "녹음을 열어 시간 정렬 주석과 음향 정보를 함께 검토하는 Python 기반 데스크톱 작업 도구. 현재 선택 사본과 별도 검토층을 사용한다.",
+    "EMU_SDMS": "여러 녹음의 음소·음절·단어 등 계층·순서 관계를 구성하고 emuR로 검색·음향값 추출을 연결하는 음성 데이터베이스 시스템.",
+    "EMU_webApp": "청취·주석 및 경계 수정·음향 궤적 관찰과 교정을 제공하는 웹 편집 화면. 선택 사례 검토 기능은 Besra와 겹친다."
+  },
+  "rationale": "현재 검색·출현 장부가 있으므로 선택 사례를 Besra로 검토하는 연결이 우선이다. EMU 도입에는 자료 가져오기·주석 관계·원시간 및 출현 ID 대응을 설계해야 한다.",
+  "reconsider_EMU_when": [
+    "음소·음절·단어의 계층 관계를 이용한 질의를 반복해야 할 때",
+    "여러 사례의 음향 궤적을 R 분석으로 체계적으로 추출할 필요가 커질 때"
+  ],
+  "evidence_scope": "Besra는 기존 소량 파일·GUI 시험 결과가 있다. EMU는 공식 기능 문서만 확인했으며 우리 자료에서 실행·정확도·시간 비교를 하지 않았다. 도구의 역할 구분은 기능상 중심의 비교이며 배타적인 기능 제한이 아니다.",
+  "constraints": [
+    "Besra의 짧은 구간 병합 위험과 생산 음소층 보존 조건을 유지한다.",
+    "EMU 채택·설치·자료 이관은 이번 기록에 포함하지 않는다.",
+    "어느 도구도 실제 음운 실현의 정답을 자동 확정하지 않는다."
+  ],
+  "sources": [
+    "https://www.patkai.ist/",
+    "https://ips-lmu.github.io/The-EMU-SDMS-Manual/chap-overview.html",
+    "https://ips-lmu.github.io/The-EMU-SDMS-Manual/chap-emu-webApp.html",
+    "https://github.com/IPS-LMU/EMU-webApp/"
+  ],
+  "related_records": [
+    "docs/WORKFLOW_individual_phonological_research.md",
+    "docs/decisions/DECISION_besra_selected_review_only_20261029.json"
+  ]
+}

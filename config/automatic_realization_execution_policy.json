@@ -1,0 +1,13 @@
+{
+  "mode": "preparation_only",
+  "date": "2026-11-10",
+  "instruction": "사용자는 지금 분석 실행이 아니라, 추후 요인별 자동 경향을 볼 수 있도록 필요한 조건과 누락된 준비를 미리 갖추라고 정정했다.",
+  "execution_allowed": false,
+  "preprocessing_allowed": true,
+  "preprocessing_authorization": "준비항목 정리 후 준비 전처리는 시행해도 좋다는 사용자의 추가 지시",
+  "allowed_real_data_preprocessing": ["원본과 후보의 식별자·좌표·자산 연결", "요인값 연결과 결측·형식 검사", "결과 라벨을 보지 않는 검증 표본과 실행 입력 작성", "집계 출력 schema와 재개·실패 처리 준비"],
+  "allowed_now": ["방법·요인·분모·출력 schema 준비", "실행 코드와 재개·실패 처리 준비", "합성 입력 시험", "이미 준비된 환경·캐시 목록 점검"],
+  "requires_explicit_start_instruction": ["새 실제 음성 모델 추론", "새 말뭉치 자동 실현 라벨 생성", "새 요인별 실현률 집계"],
+  "earlier_trial_outputs": "정정 전에 생성된 서울 자동 비교 출력은 비채택 시험물로 보존한다. 연구 결과나 실행 승인으로 해석하지 않는다.",
+  "independent_authorized_work": "3.2 이동·전수 검증·승인된 F 구판 사본 정리와 완료 알림은 계속한다."
+}

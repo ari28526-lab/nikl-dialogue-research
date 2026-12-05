@@ -1,0 +1,12 @@
+{
+  "date": "2026-11-08",
+  "stage": "legacy_n_insertion_reconciliation",
+  "detected_at_kst": "02:52",
+  "impact": "전수 후보 검색은 전체 완료했으나 기존 ㄴ삽입 대조가 첫 저장 묶음 이전에 비효율적인 반복 조회로 지연됐다. 대조 저장 0행을 확인했다.",
+  "cause": "SQLite 조회 계획이 발화 ID보다 종류별 후보 색인을 먼저 선택해 각 발화 조회마다 대량 후보를 반복 탐색했다.",
+  "recovery": "해당 자식 프로세스만 종료했다. 검색 완료분과 기존 장부는 보존했다. 발화 ID 색인과 해당 발화 접점 색인을 순서대로 사용하도록 조회를 수정하고 묶음별 진행 기록을 추가했다.",
+  "validation": {"unit_tests": "passed", "real_source_rows": 200, "utterance_lookups": 197, "matching_candidates": 233, "elapsed_seconds": 0.094, "independent_lookup_comparison": "passed"},
+  "limits": "표본의 조회 시간은 전체 대조·측정 완료 시간의 보장이 아님",
+  "automatic_data_deletion": false,
+  "completed_extraction_repeated": false
+}

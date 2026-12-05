@@ -1,5 +1,6 @@
 'use strict';
 const portablePacket=JSON.parse(document.getElementById('portableData').textContent);
+const frequencyPacket=portablePacket.catalog.cards.some(card=>card.case_id?.startsWith('FREQ-'));
 const portableEngine=new PortableEngine(portablePacket);
 const portableCacheKey='variation-portable-v1:'+portablePacket.packet_id;
 let portableBackedUp='',portableExportRequested='',portableCacheWarning='',portableRestored=false;
@@ -18,7 +19,8 @@ function portableStatus() {
   const status=document.getElementById('portableStatus');if(!status)return;
   const unsaved=portableSignature()!==portableBackedUp;
   document.querySelector('.portable-bar').classList.toggle('unsaved',unsaved);
-  status.textContent=portableCacheWarning||(unsaved?'답변이 브라우저에만 있습니다. 마치기 전 「답변 파일 저장」을 누르세요.':'답변 파일을 기준으로 이어갑니다. 다른 PC에서는 HTML과 답변 파일을 함께 사용하세요.');
+  status.textContent=portableCacheWarning||(unsaved?'답변이 브라우저에만 있습니다. 마치기 전 「답변 파일 저장」을 누르세요.':'이전에 작업한 답변이 있으면 「답변 파일 불러오기」로 이어가세요.');
+  if(frequencyPacket)status.textContent+=' 답변 위치 · Dropbox → 동형이의어 검토 → 답변';
   document.getElementById('portableCount').textContent=`이 묶음의 답변 이력 ${portableEngine.events.length}건`;
 }
 window.fetch=async function(path,options={}) {
@@ -34,11 +36,24 @@ window.fetch=async function(path,options={}) {
     return new Response(JSON.stringify(result),{status:200,headers:{'Content-Type':'application/json'}});
   }catch(e){return new Response(JSON.stringify({error:e.message}),{status:409,headers:{'Content-Type':'application/json'}});}
 };
-function exportRecords() {
+async function exportRecords() {
   if(dirty){flash('현재 입력을 먼저 「확인하고 저장」 또는 「보류」로 기록해 주세요.');return;}
   const file='답변_'+portablePacket.packet_id.slice(0,8)+'_'+new Date().toISOString().replace(/[:.]/g,'-')+'_'+crypto.randomUUID().slice(0,8)+'.json';
-  download(portableEngine.export(),file);portableExportRequested=portableSignature();
+  const bundle=portableEngine.export(), signature=portableSignature();
+  if(frequencyPacket && window.showSaveFilePicker){
+    try{
+      const handle=await window.showSaveFilePicker({id:'frequency-review-answers',suggestedName:file,types:[{description:'검토 답변 JSON',accept:{'application/json':['.json']}}]});
+      const stream=await handle.createWritable();
+      await stream.write(JSON.stringify(bundle,null,2));await stream.close();
+      portableBackedUp=signature;portableStatus();flash('답변 파일을 저장했습니다. '+handle.name);return;
+    }catch(err){
+      if(err.name==='AbortError')return;
+      if(err.name!=='SecurityError'){flash('저장 실패 · '+err.message);return;}
+    }
+  }
+  download(bundle,file);portableExportRequested=signature;
   showModal('답변 파일 저장 확인','<p>브라우저에 파일 다운로드를 요청했습니다. 다운로드 폴더 또는 선택한 위치에 <strong>'+esc(file)+'</strong> 파일이 생겼는지 확인해 주세요.</p><p>다른 PC로 이동할 때는 이 답변 파일과 현재 검토 HTML을 함께 가져가세요. 답변 파일은 서로 덮어쓰지 말고 보존하세요.</p><button id="portableConfirmSaved" class="primary">파일이 저장된 것을 확인했습니다</button>');
+  if(frequencyPacket)document.getElementById('portableConfirmSaved').insertAdjacentText('beforebegin','Dropbox → 동형이의어 검토 → 답변 폴더에 이 파일을 보관하세요. ');
   document.getElementById('portableConfirmSaved').onclick=()=>{portableBackedUp=portableExportRequested;portableStatus();document.getElementById('modal').close();};
 }
 function installPortableUI() {

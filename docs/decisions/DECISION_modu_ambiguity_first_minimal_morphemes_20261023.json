@@ -1,0 +1,27 @@
+{
+  "schema": "modu_ambiguity_first_review.v1",
+  "at": "2026-10-23T14:25:00.655929+09:00",
+  "authority": "user_explicit_policy",
+  "user_words": "잠깐만. 분석은 이렇게 최소한의 형태소 단위로 하되, 동형이의어 같은 것들은, 또는 품사와 같은 것들 위주로 먼저 내가 판단한 다음에 그에 기반해서 최대한 나눌 수 있잖아",
+  "segmentation_default": "Use the smallest linguistically supported morpheme units; preserve full surface and construction links.",
+  "human_priority": [
+    "POS ambiguity",
+    "homonym or dictionary-group ambiguity relevant to the analysis",
+    "uncertain boundaries and exceptions"
+  ],
+  "workflow": [
+    "Retain provisional analyses and gather decision-relevant context.",
+    "Ask the user about the ambiguous POS or lexical identity that changes the analysis.",
+    "Derive maximal supported segmentation within the confirmed scope; do not re-ask routine granularity choices.",
+    "Recheck dictionary candidates after POS or segmentation changes; keep unresolved alternatives explicit."
+  ],
+  "grouping": "Organize by the judgment question and distinguishing conditions, then compare lexical cases and exceptions.",
+  "automation_scope": "Derived segmentation within confirmed scope; no unconditional representative-label propagation.",
+  "preserve": [
+    "R01-01 morphology choice B",
+    "R01-02 morphology choice B"
+  ],
+  "production_resumed": false,
+  "bulk_resegmentation_executed": false,
+  "new_human_case_judgments": 0
+}

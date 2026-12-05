@@ -1,0 +1,166 @@
+{
+  "date": "2026-10-23",
+  "status": "grouping_specification_v1_recorded_implementation_pending",
+  "schema_version": "review_grouping_plan.v1",
+  "design": {
+    "input_contract": "기존 완료 B1/B2 및 보강 영수증·원분석·사전 판을 참조한다. 기존 API 요청 큐는 수정하지 않으며 검토 색인을 별도 생성한다.",
+    "two_levels": {
+      "browse_family": "문제 유형과 표면형·구성 등으로 넓게 묶어 찾아보기 위한 묶음. 같은 답을 적용할 단위가 아니다.",
+      "review_group": "동일한 형태 대안·후보 집합·근거 조건·적용 가능성을 확인한 좁은 묶음. 각 출현과 예외를 보존한다."
+    },
+    "classification_order": [
+      "원자료 대응 불확실·중복 좌표·분절 대응 불명은 alignment_hold로 먼저 분리한다.",
+      "형태 대안이 원문 범위로 확인되면 morphology_review로 분류한다. 다른 분석판의 차이만으로 정답·오류를 정하지 않는다.",
+      "현재 형태를 검토할 수 있는 출현에 한해 의미 근거를 conflict, insufficient_evidence, mapping_hold로 구분한다.",
+      "이미 조건을 확인한 기계 연결은 비교 근거로 보존하며 자동으로 사람 확정 상태로 바꾸지 않는다."
+    ],
+    "morphology_key": [
+      "schema_version",
+      "input_analysis_version",
+      "hold_or_difference_type",
+      "surface_and_verified_span_relation",
+      "ordered_competing_morphology",
+      "relevant_neighbor_conditions"
+    ],
+    "semantic_key": [
+      "schema_version",
+      "morphology_revision",
+      "lemma_pos_construction",
+      "dictionary_snapshot",
+      "sorted_candidate_group_ids",
+      "evidence_family_and_supported_groups",
+      "context_condition_signature",
+      "applicability_and_hold_reason"
+    ],
+    "identity_rule": "group_id는 정규화된 key의 SHA256으로 만든다. 목록 정렬과 Unicode 처리 규칙을 버전 고정하고 실제 문자열을 손실 변환하지 않는다. 의미 Group ID는 문자열로 보존한다. 근거 변경으로 묶음이 갈라지면 이전 group_id와의 관계를 기록한다.",
+    "missing_values": "근거·대안·좌표의 누락은 명시적 unknown이다. 누락끼리 같다는 이유로 동일 판단 묶음으로 합치지 않는다.",
+    "tables": {
+      "occurrences": [
+        "occurrence_id",
+        "input_receipt_sha",
+        "source_reference",
+        "original_span",
+        "native_analysis_reference",
+        "morphology_revision"
+      ],
+      "groups": [
+        "group_id",
+        "key_json",
+        "browse_family",
+        "review_stage",
+        "occurrence_count",
+        "document_count",
+        "count_scope",
+        "incomplete_evidence_flag"
+      ],
+      "memberships": [
+        "group_id",
+        "occurrence_id",
+        "classification_reason",
+        "evidence_reference",
+        "exception_flag"
+      ],
+      "judgments": [
+        "judgment_id",
+        "occurrence_id_or_explicit_scope",
+        "user_words",
+        "structured_morphology_or_group_id",
+        "authority",
+        "supersedes",
+        "timestamp",
+        "basis",
+        "status"
+      ],
+      "applications": [
+        "judgment_id",
+        "matched_condition_version",
+        "occurrence_id",
+        "accepted_or_held",
+        "previous_revision",
+        "new_revision"
+      ]
+    },
+    "storage_policy_ko": "입력은 읽기 전용으로 순회하고 검토 색인은 별도 SQLite에 저장한다. 한 소스 단위의 제한 메모리를 사용하고 소스 완료 표식과 기여분을 한 트랜잭션으로 저장한다.",
+    "review_card": [
+      "문제 유형과 묶음 규모",
+      "대표 사례 3~5건과 원문 문맥",
+      "형태 대안 또는 Group ID별 짧은 설명",
+      "근거 출처·적용 조건·상반 근거",
+      "문서 분산과 예외",
+      "출현 선택·조건부 확장·보류·수정 선택"
+    ],
+    "representatives": "서로 다른 문서와 근거 유형을 우선하고 가능한 경우 상반 사례를 포함한다. 무작위 표본·전체 정답률 평가로 주장하지 않는다.",
+    "revision_flow": "형태 판단 반영 → 해당 출현의 의미 연결을 재검토 상태로 전환 → 후보·문맥 근거 재연결 → 의미 묶음 재배치 → Group ID 판단. 이전 의미 선택과 근거는 이력으로 보존한다.",
+    "pilot_acceptance": [
+      "같은 입력의 재실행에서 그룹 ID·회계 동일",
+      "다른 문맥·근거·사전 판을 잘못 합치지 않음",
+      "일대다 분절 및 좌표 불확실성 보존",
+      "중단 후 완료 소스 중복 기여 없음",
+      "묶음 회원 합계와 범위별 출현 회계 일치",
+      "원본과 검토 외 층 불변",
+      "판단 수정·철회 및 형태 수정 뒤 의미 재검토 추적",
+      "12개 요약 근거의 잘림을 전체 근거 부재로 오인하지 않음"
+    ],
+    "rollout": "서울 3건의 추출·결속 검증을 재사용하고 모두의 제한된 소스에서도 소량 검토 묶음을 준비한다. 양쪽 작은 묶음을 바로 교대 검토하며 전체 색인은 별도 파일럿·회계·재개 검증 뒤 확장한다."
+  },
+  "purpose": "모두의 말뭉치에 보존된 형태·문맥·사전·이전 판단 근거를 이용해 대화 검토 사례를 묶는다.",
+  "priority": "기존 바른 3.3 마무리와 별개로 서울·모두 소량 대화 검토를 교대로 시작한다. 개별 출현은 형태 판단 뒤 의미 Group ID를 검토한다.",
+  "stages": [
+    {
+      "stage": "morphology_and_alignment_triage",
+      "groups": [
+        "이전·현재 분석의 분절/품사/범위 차이",
+        "접사 위치·구성 검토",
+        "원문·화자·좌표 대응 또는 중복으로 인한 연결 보류",
+        "형태 대응은 가능하지만 앞뒤 문맥이 달라 기존 판단을 승계하지 못한 사례"
+      ],
+      "keys": [
+        "보류 원인",
+        "동일 원문 범위로 확인된 경쟁 분석",
+        "표면형 및 형태·품사 배열",
+        "인접 구성 조건"
+      ],
+      "limits": "변경·연결 보류 표시는 분석 오류 확정이 아니다. 일대다 분절 대응이 확인되지 않으면 경쟁 분석이 확정된 것처럼 묶지 않는다. 기존 의미 표적 NNG/VV/VA 큐만으로 조사·어미·접사 등의 형태 검토 범위를 제한하지 않는다."
+    },
+    {
+      "stage": "semantic_review_after_morphology",
+      "keys": [
+        "확인된 기본형·품사·구성",
+        "우리말샘 후보 Group ID 집합과 사전 판",
+        "각 근거가 지지하는 Group ID",
+        "문맥 조건 및 적용 가능 여부",
+        "충돌/근거 부족/번호 대응 보류 구분"
+      ],
+      "groups": [
+        "현재 문맥에서 서로 다른 Group ID를 지지하는 근거 충돌",
+        "이전 선택과 현재 재적용 판단의 불일치",
+        "후보는 있으나 구별할 근거가 부족한 경우",
+        "번호·사전 정보·문맥 적용 가능성 보류"
+      ],
+      "limits": "같은 기본형 또는 후보 집합만으로 동일 판단 대상이라고 보지 않는다. 원자료의 역사 의미번호는 현재 Group ID로 자동 변환하지 않는다. 형태 수정 후에는 해당 출현의 의미 후보·근거를 재확인한다."
+    }
+  ],
+  "available_evidence": [
+    "현재 원형태 분석과 원문·발화·출현 좌표",
+    "이전 분석과 판단의 연결 상태",
+    "로컬 문맥사전 재적용 결과",
+    "세종 근거 및 재적용 결과",
+    "우리말샘 후보와 사전 구성 정보",
+    "보존된 근거의 패턴 조건·출처·용례 수·문서 수",
+    "연도·문서·발화 메타데이터"
+  ],
+  "presentation": "묶음마다 출현 수·문서 수·대표 용례·반례 또는 상반 근거·적용 조건을 보여 준다. 같은 발화가 반복되더라도 출현 ID는 보존한다.",
+  "ranking": "반복 출현 규모와 문서 분산, 형태 수정의 후속 영향, 검토 가능한 근거 유무를 함께 보아 순서를 정한다. 빈도 자체를 정답의 근거로 사용하지 않는다.",
+  "human_application": "묶음은 검토 편의를 위한 것이다. 대표 사례의 판단을 다른 출현에 자동 전파하지 않는다. 확장은 사용자가 승인한 명시적 조건과 적용 대상에 한하며 예외·보류·수정 이력을 보존한다.",
+  "evidence_limit": "로컬 문맥사전 decision.evidence는 최대 12개로 요약될 수 있다. 동일한 요약을 전체 근거 동일성으로 간주하지 않고 matched_evidence_records와 원근거 참조를 보존한다.",
+  "implementation_state": "분류에 필요한 필드와 기존 코드 정의를 확인했다. 최신 전체 자료의 검토 그룹 색인·그룹별 계수·형태 수정 반영 통합은 아직 만들지 않았다.",
+  "references": [
+    "scripts/python/bareun33_modu_supplement_bridge.py",
+    "scripts/python/bareun33_common_source.py",
+    "scripts/python/bareun33_candidate_first.py",
+    "scripts/python/context_full_use.py",
+    "scripts/python/bareun33_context_reapply.py"
+  ],
+  "new_paid_calls": 0,
+  "bulk_wsd": "deferred_on_demand"
+}

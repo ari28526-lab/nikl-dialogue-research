@@ -1,0 +1,23 @@
+{
+  "schema": "modu_mobile_batch_review_policy.v1",
+  "created_at": "2026-10-23T22:36:46.693662+09:00",
+  "batch_size": 10,
+  "scope": "single_displayed_target_per_number",
+  "no_group_propagation": true,
+  "omitted_numbers": "pending_unless_user_explicitly_says_remaining_agreed",
+  "partial_responses_allowed": true,
+  "accept_all": "Accept the displayed proposal for each number, including a displayed hold recommendation; never silently upgrade held proposals.",
+  "context_request": "Request additional context for that numbered target; no POS confirmation.",
+  "revision": "Append a new decision with supersedes; preserve prior judgment.",
+  "ambiguous_reply": "Ask only about ambiguous number or interpretation; do not infer blanket approval.",
+  "stable_ids": "Keep batch ID plus item number across partial replies and corrections.",
+  "plain_acknowledgment": "A bare yes/okay is not blanket batch approval unless its scope is explicit in the current exchange.",
+  "response_examples": [
+    "전부 동의",
+    "3 보류, 5 수정: 본동사, 나머지 동의",
+    "8 문맥",
+    "2 동의, 4 보류",
+    "1차 3번 수정: 부사"
+  ],
+  "production_resume_authorized": false
+}

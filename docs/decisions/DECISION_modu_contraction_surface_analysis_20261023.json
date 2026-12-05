@@ -1,0 +1,17 @@
+{
+  "user_words": "응. 다만 축약되서 어떻게 쓰였다는 걸 표시해두면 좋겠는걸",
+  "status": "user_approved_review_method",
+  "fields": [
+    "surface",
+    "analysis",
+    "relation",
+    "syntactic_use",
+    "raw_span",
+    "morpheme_surface_mapping"
+  ],
+  "principle": "Keep minimum morpheme analysis together with actual contracted surface and usage; contraction is a separate annotation axis from POS and discourse.",
+  "scope": "POS-014-round-02 current occurrence; preserve this information when reviewing later contraction cases.",
+  "source_rewriting": false,
+  "automatic_label_propagation": false,
+  "acoustic_boundary_inference": false
+}

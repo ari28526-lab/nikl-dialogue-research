@@ -1,0 +1,9 @@
+{
+  "user_words": "부사_담화기능 이렇게 해야할듯",
+  "label": "부사_담화기능",
+  "pos": "MAG",
+  "scope": "POS-004-round-01#1",
+  "discourse_subtype": "unspecified",
+  "principle": "POS first, discourse function attached; no forced choice between adverb POS and discourse function.",
+  "other_occurrence_changes": 0
+}

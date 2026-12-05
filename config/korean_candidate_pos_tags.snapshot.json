@@ -1,0 +1,329 @@
+{
+  "source": "bareun.list_pos_tags",
+  "retrieved": "2026-11-11",
+  "scope": "Tool tag vocabulary; not proof of historical analyzer release identity",
+  "tags": [
+    {
+      "tag": "NNG",
+      "name": "일반 명사",
+      "category": "체언",
+      "sub_category": "명사",
+      "enum": 24
+    },
+    {
+      "tag": "NNP",
+      "name": "고유 명사",
+      "category": "체언",
+      "sub_category": "명사",
+      "enum": 25
+    },
+    {
+      "tag": "NNB",
+      "name": "의존 명사",
+      "category": "체언",
+      "sub_category": "명사",
+      "enum": 23
+    },
+    {
+      "tag": "NP",
+      "name": "대명사",
+      "category": "체언",
+      "sub_category": "대명사",
+      "enum": 26
+    },
+    {
+      "tag": "NR",
+      "name": "수사",
+      "category": "체언",
+      "sub_category": "수사",
+      "enum": 27
+    },
+    {
+      "tag": "VV",
+      "name": "동사",
+      "category": "용언",
+      "enum": 41
+    },
+    {
+      "tag": "VA",
+      "name": "형용사",
+      "category": "용언",
+      "enum": 38
+    },
+    {
+      "tag": "VX",
+      "name": "보조 용언",
+      "category": "용언",
+      "enum": 42
+    },
+    {
+      "tag": "VCP",
+      "name": "긍정 지정사",
+      "category": "용언",
+      "sub_category": "지정사",
+      "enum": 40
+    },
+    {
+      "tag": "VCN",
+      "name": "부정 지정사",
+      "category": "용언",
+      "sub_category": "지정사",
+      "enum": 39
+    },
+    {
+      "tag": "MMA",
+      "name": "성상 관형사",
+      "category": "수식언",
+      "sub_category": "관형사",
+      "enum": 18
+    },
+    {
+      "tag": "MMD",
+      "name": "지시 관형사",
+      "category": "수식언",
+      "sub_category": "관형사",
+      "enum": 19
+    },
+    {
+      "tag": "MMN",
+      "name": "수 관형사",
+      "category": "수식언",
+      "sub_category": "관형사",
+      "enum": 20
+    },
+    {
+      "tag": "MAG",
+      "name": "일반 부사",
+      "category": "수식언",
+      "sub_category": "부사",
+      "enum": 16
+    },
+    {
+      "tag": "MAJ",
+      "name": "접속 부사",
+      "category": "수식언",
+      "sub_category": "부사",
+      "enum": 17
+    },
+    {
+      "tag": "IC",
+      "name": "감탄사",
+      "category": "독립언",
+      "enum": 6
+    },
+    {
+      "tag": "JKS",
+      "name": "주격 조사",
+      "category": "관계언",
+      "sub_category": "조사",
+      "enum": 13
+    },
+    {
+      "tag": "JKC",
+      "name": "보격 조사",
+      "category": "관계언",
+      "sub_category": "조사",
+      "enum": 9
+    },
+    {
+      "tag": "JKG",
+      "name": "관형격 조사",
+      "category": "관계언",
+      "sub_category": "조사",
+      "enum": 10
+    },
+    {
+      "tag": "JKO",
+      "name": "목적격 조사",
+      "category": "관계언",
+      "sub_category": "조사",
+      "enum": 11
+    },
+    {
+      "tag": "JKB",
+      "name": "부사격 조사",
+      "category": "관계언",
+      "sub_category": "조사",
+      "enum": 8
+    },
+    {
+      "tag": "JKV",
+      "name": "호격 조사",
+      "category": "관계언",
+      "sub_category": "조사",
+      "enum": 14
+    },
+    {
+      "tag": "JKQ",
+      "name": "인용격 조사",
+      "category": "관계언",
+      "sub_category": "조사",
+      "enum": 12
+    },
+    {
+      "tag": "JX",
+      "name": "보조사",
+      "category": "관계언",
+      "sub_category": "조사",
+      "enum": 15
+    },
+    {
+      "tag": "JC",
+      "name": "접속 조사",
+      "category": "관계언",
+      "sub_category": "조사",
+      "enum": 7
+    },
+    {
+      "tag": "EP",
+      "name": "선어말 어미",
+      "category": "의존형태",
+      "sub_category": "어미",
+      "enum": 3
+    },
+    {
+      "tag": "EF",
+      "name": "종결 어미",
+      "category": "의존형태",
+      "sub_category": "어미",
+      "enum": 2
+    },
+    {
+      "tag": "EC",
+      "name": "연결 어미",
+      "category": "의존형태",
+      "sub_category": "어미",
+      "enum": 1
+    },
+    {
+      "tag": "ETN",
+      "name": "명사형 전성 어미",
+      "category": "의존형태",
+      "sub_category": "어미",
+      "enum": 5
+    },
+    {
+      "tag": "ETM",
+      "name": "관형형 전성 어미",
+      "category": "의존형태",
+      "sub_category": "어미",
+      "enum": 4
+    },
+    {
+      "tag": "XPN",
+      "name": "체언 접두사",
+      "category": "의존형태",
+      "sub_category": "접두사",
+      "enum": 43
+    },
+    {
+      "tag": "XSN",
+      "name": "명사 파생 접미사",
+      "category": "의존형태",
+      "sub_category": "접미사",
+      "enum": 46
+    },
+    {
+      "tag": "XSV",
+      "name": "동사 파생 접미사",
+      "category": "의존형태",
+      "sub_category": "접미사",
+      "enum": 47
+    },
+    {
+      "tag": "XSA",
+      "name": "형용사 파생 접미사",
+      "category": "의존형태",
+      "sub_category": "접미사",
+      "enum": 45
+    },
+    {
+      "tag": "XR",
+      "name": "어근",
+      "category": "의존형태",
+      "sub_category": "어근",
+      "enum": 44
+    },
+    {
+      "tag": "SF",
+      "name": "마침표, 물음표, 느낌표",
+      "category": "기호",
+      "sub_category": "일반기호",
+      "enum": 30
+    },
+    {
+      "tag": "SP",
+      "name": "쉼표, 가운뎃점, 콜론, 빗금",
+      "category": "기호",
+      "sub_category": "일반기호",
+      "enum": 35
+    },
+    {
+      "tag": "SS",
+      "name": "따옴표, 괄호표, 줄표",
+      "category": "기호",
+      "sub_category": "일반기호",
+      "enum": 36
+    },
+    {
+      "tag": "SE",
+      "name": "줄임표",
+      "category": "기호",
+      "sub_category": "일반기호",
+      "enum": 29
+    },
+    {
+      "tag": "SO",
+      "name": "붙임표(물결, 숨김, 빠짐)",
+      "category": "기호",
+      "sub_category": "일반기호",
+      "enum": 34
+    },
+    {
+      "tag": "SW",
+      "name": "기타기호(논리수학기호, 화폐기호)",
+      "category": "기호",
+      "sub_category": "일반기호",
+      "enum": 37
+    },
+    {
+      "tag": "SL",
+      "name": "외국어",
+      "category": "기호",
+      "sub_category": "일반기호",
+      "enum": 32
+    },
+    {
+      "tag": "SH",
+      "name": "한자",
+      "category": "기호",
+      "sub_category": "일반기호",
+      "enum": 31
+    },
+    {
+      "tag": "SN",
+      "name": "숫자",
+      "category": "기호",
+      "sub_category": "일반기호",
+      "enum": 33
+    },
+    {
+      "tag": "NF",
+      "name": "명사 추정 범주",
+      "category": "불능범주",
+      "enum": 22
+    },
+    {
+      "tag": "NA",
+      "name": "분석불능 범주",
+      "category": "불능범주",
+      "enum": 21
+    },
+    {
+      "tag": "NV",
+      "name": "용언 추정 범주",
+      "category": "불능범주",
+      "enum": 28
+    }
+  ]
+}

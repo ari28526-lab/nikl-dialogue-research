@@ -1,0 +1,19 @@
+{
+  "schema": "modu_discourse_review_category_policy.v1",
+  "at": "2026-10-23T15:32:39.437136+09:00",
+  "user_words": "이렇게 담화적 기능하는 걸 그냥 감탄사로 보기도 어렵다. 담화_부사 이런식으로 해서 나중에 한꺼번에 볼 수 있게 하면 어떨까? 앞의 것도 담화_관형사",
+  "labels": {
+    "담화_부사": "부사 계열 표현의 담화적 쓰임을 모아 검토하는 임시 분류",
+    "담화_관형사": "관형사 계열 표현의 담화적 쓰임을 모아 검토하는 임시 분류"
+  },
+  "distinction": "Keep source POS alternatives, any confirmed POS, discourse review label and final analysis status separately.",
+  "final_pos_rule": "A discourse function or review label does not automatically establish IC or any other standard POS.",
+  "retrospective_reference": "앞의 것도 is interpreted as the previously held 키오스크의 그 유아이 target, not the confirmed 그 프랑스 target.",
+  "scope": "Two displayed targets only. No automatic label propagation to matching forms.",
+  "later_review": [
+    "담화 기능의 세부 차이",
+    "기본 품사 유지 여부",
+    "앞뒤 문맥과 필요한 음성",
+    "분절 및 의미 후보에 미치는 영향"
+  ]
+}

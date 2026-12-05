@@ -1,0 +1,10 @@
+{
+  "status": "user_approved_review_method",
+  "user_words": "ㅇㅋ",
+  "principle": "Keep confirmed POS, multiple occurrence-level function candidates and linked span-level candidates separately.",
+  "scope": "POS-008-round-01 target 1 and its containing expression span; no new confirmed discourse-function labels.",
+  "functions_can_coexist": true,
+  "span_function_not_automatically_inherited": true,
+  "source_segmentation_unchanged": true,
+  "audio_review_required_for_hesitation_assessment": true
+}

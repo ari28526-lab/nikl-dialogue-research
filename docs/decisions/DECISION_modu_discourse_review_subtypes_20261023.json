@@ -1,0 +1,23 @@
+{
+  "schema": "modu_discourse_review_subtype_policy.v1",
+  "user_words": "담화_관형사_강조, 담화_관형사_머뭇거림 -> 물론 태깅은 바꿔야겠지만 일단 대략적으로 이렇게 쓸 수 있을까?",
+  "labels": [
+    "담화_관형사_강조",
+    "담화_관형사_머뭇거림"
+  ],
+  "status": "provisional",
+  "storage": "Keep lexical-family hint, discourse functions, and standard POS judgments separate; labels may be renamed.",
+  "scope": "POS-002-round-01 examples 1 and 2 only.",
+  "interpretation": "Example 1: provisional hesitation; example 2: provisional emphasis. Text-based interpretations await collective review; not mutually exclusive final categories.",
+  "preserve": "Both POS-002 targets are user-confirmed MMD; discourse functions remain provisional; no automatic propagation.",
+  "pos_clarification": {
+    "user_words": "둘 다 관형사인데?",
+    "question_id": "POS-002-round-01",
+    "examples": [
+      1,
+      2
+    ],
+    "pos": "MMD",
+    "at": "2026-10-23T15:53:59.282132+09:00"
+  }
+}

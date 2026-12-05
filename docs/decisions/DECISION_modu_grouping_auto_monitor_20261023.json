@@ -1,0 +1,14 @@
+{
+  "at": "2026-10-23T11:46:24.181595+09:00",
+  "authority": "사용자: 메모리 자동 확인 요청과 조건 충족 시 전수 실행 요청",
+  "automation_id": "automation-3",
+  "interval_minutes": 10,
+  "status": "ACTIVE",
+  "scope": "이 대화의 그룹핑 메모리·진행·안전 재개 확인",
+  "memory_minimum_gib": 1,
+  "storage_floor_gib": 20,
+  "planning_multiplier": 1.5,
+  "unrelated_automations_modified": false,
+  "notify_only_meaningful_changes": true,
+  "stop_when": "전수 저장·최종 검증과 전용 보고·인계 갱신 완료 후 이 점검만 일시정지"
+}

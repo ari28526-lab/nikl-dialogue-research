@@ -1,0 +1,35 @@
+{
+  "date": "2026-11-08",
+  "observed_at": "10:54-10:55 KST",
+  "status": "connection_restored_and_priority_recovery_completed",
+  "resolution": "사용자 재연결 뒤 동일 NTFS·라벨·시리얼을 확인했다. 우선 복구와 준비 검증을 완료하고 운율 계산이 재개됐다. 구판 보관은 별도 후속 실행기에서 이어간다.",
+  "evidence": [
+    "우선 복구의 H 사본 SHA 재읽기에서 OSError 22 Invalid argument 발생",
+    "기존 기본 분석 보관 복사도 같은 시각 H 쓰기에서 OSError 22로 종료",
+    "Win32_LogicalDisk에는 C와 F만 표시되고 H 또는 SAMSUNG 볼륨이 없음",
+    "Win32_DiskDrive에도 내부 디스크와 작업 SSD만 표시되고 SAMSUNG 외장 디스크가 없음",
+    "H GetVolumeInformation은 WinError 3으로 경로를 찾지 못함"
+  ],
+  "cause": "연결 소실은 관찰됐으나 케이블·전원·장치 등 구체적 원인은 미확정",
+  "preserved": {
+    "original_prosody_database_bytes": 12581867520,
+    "original_prosody_wal_bytes": 36018383176,
+    "original_prosody_shm_bytes": 69959680,
+    "source_files_deleted": false,
+    "prosody_measurement_restarted": false
+  },
+  "completed_before_disconnect": {
+    "structural_bridge_sources": 17396,
+    "structural_bridge_status": "complete",
+    "base_copy_verified_files_last_committed": 16576,
+    "base_copy_total_files": 103911
+  },
+  "resume_rules": [
+    "연결 복구 후 H 볼륨 이름·NTFS·시리얼을 재확인한다.",
+    "H의 사본·미완료 파일을 보존하고 전체 크기·SHA를 대조한 뒤 재사용 가능 여부를 결정한다.",
+    "중단 복사와 우선 복구의 실제 프로세스 종료 및 잠금 상태를 확인하고 하나씩 재개한다.",
+    "운율 검토 서버는 복구를 위해 중지한 상태이며 전수 계산도 중단 유지한다.",
+    "연결 소실 중 원본을 정리하거나 완료로 선언하지 않는다."
+  ],
+  "user_action": "SAMSUNG 외장하드의 전원·USB 연결 확인과 재연결을 요청함"
+}

@@ -1,0 +1,50 @@
+{
+  "version": "prosody_review_v2_20261110",
+  "status": "preparation_only_execution_blocked",
+  "execution_policy": "config/automatic_realization_execution_policy.json",
+  "basis": "reports/주현정 연구 활용 재검토.md",
+  "supersession": "기존 초벌 결과·연구자 판단을 보존하며 새 검토에 적용할 부가 계약이다. 이전 감사·준비 계약의 결과를 소급 재분류하지 않는다.",
+  "workflow": ["음성 식별·시간축 확인", "원시/보정/단순화 F0와 품질 분리", "표적 실현을 숨긴 경계 검토", "경계 양쪽 위치·거리·시간 단서 기록", "주어진 구조의 예상 음조와 관찰 윤곽 대조", "별도 분절 실현 판단과 연결", "공유 단서·결측·평가 범위 확인"],
+  "layers": {
+    "syntax_expected": "문법·어미·담화 기능에 근거한 예상. 관찰 경계가 아니다.",
+    "boundary_observed": "경계 범주·시간 영역·판정 단계·출처·사용 단서를 기록한다. 기계 후보와 연구자 판단을 분리한다.",
+    "tone_expected": "구조가 주어졌을 때 QF 등의 틀에서 예상하는 음조. 구조 정답이나 음향 관찰을 대신하지 않는다.",
+    "tone_observed": "관찰 성조·전체 윤곽·음절 결합. 주어진 AP의 유형 분류와 AP/IP 경계 탐지를 구별한다.",
+    "segmental_observed": "경음화·비음화·ㄴㄹ/ㄹㄴ·ㄴ삽입의 표면형·다른 표면형·미정. 운율 판단과 별도 근거 및 수정 이력을 유지한다."
+  },
+  "boundary_labels": ["same_AP", "AP_boundary_within_IP", "IP_boundary", "no_IP_boundary_AP_unresolved", "unresolved"],
+  "boundary_stage": ["not_reviewed", "cue_only", "machine_candidate", "human_reviewed", "adjudicated"],
+  "review_rules": [
+    "발화 전사 한 줄·어절·종결어미를 AP/IP 정답으로 치환하지 않는다.",
+    "단서별 측정값·품질·지지/상충/미정을 보존한다. 무성·미측정·추적 실패는 L이나 휴지의 관찰값이 아니다.",
+    "휴지·길이·F0 상승 한 가지만으로 모든 경계를 확정하지 않는다. 초점·화자·분절의 미시운율 가능성을 기록한다.",
+    "접점 경계의 종류와 표적의 AP/IP 내 위치를 별도 기록한다. 시각이 불명확하면 단어/발화 청취 범위를 유지하고 접점 한 점은 null이다.",
+    "경계 인접 방향·거리, AP 전체 음절수·지속시간, IP말 여부, 기저 초성 자질과 실제 초성 실현을 구분한다.",
+    "F0·VOT·폐쇄·길이·휴지·표면형 라벨의 공유 사용을 기록한다. 공유가 있으면 독립 검증으로 주장하지 않고 특정 단서 제외·표적 밖 단서·별도 주석의 민감도 계획을 연결한다.",
+    "공유 단서 목록 미기록은 공유 없음이나 독립성 확인이 아니다. 별도 검토 완료 여부를 남긴다.",
+    "연속 비음·유음은 내부 점 경계를 강제하지 않는다. 강화·장음화를 경음화 적용으로 자동 변환하지 않는다.",
+    "판정 불가와 AP만 미정인 경우를 구별하며, 상충·음성 품질·범위 미확보 등 보류 이유를 남긴다."
+  ],
+  "measurement_fields": {
+    "AP_context": ["AP_region", "AP_region_verified", "AP_duration_s", "orthographic_syllables", "realized_syllables", "syllable_count_source", "AP_initial_underlying_laryngeal", "AP_initial_surface_laryngeal", "IP_final_status", "boundary_side", "distance_to_boundary_s", "focus_context_status"],
+    "F0": ["scope", "raw_series_reference", "corrected_series_reference", "simplified_series_reference", "voiced_mask_reference", "Hz_range", "normalization_method", "normalization_fit_partition", "interpolation_mask", "octave_error_status", "creak_status", "final_F0_loss_status"],
+    "timing": ["segment_duration_s", "syllable_duration_s", "pause_measured_s", "pause_measurement_method", "local_rate_value", "rate_unit", "rate_window", "aligned_gap_proxy_reference"],
+    "provenance": ["annotation_id", "revision", "input_sha256", "audio_sha256", "coordinate_system", "used_cues", "cue_window", "target_overlap", "shared_evidence_ids", "reviewer", "review_event_id", "rules_version"]
+  },
+  "readiness": {
+    "AP_contour": "접점 양측 F0만으로 AP 윤곽 입력 준비 완료라고 하지 않는다. AP 전체 영역 확인·품질 확인·음절 정보 출처·화자 정규화 규칙을 갖춘 뒤 별도 검증한다.",
+    "boundary_independence": "사람 경계 판단·독립성 검토 완료·사용 단서 출처·표적 실현 비참조가 필요하다. 공유 단서는 별도 민감도 대상으로 유지한다.",
+    "evaluation": "경계 대응·음조 유형·분절 실현은 별도 정답·분모·보류율로 평가한다. 원녹음/화자/어휘의 중복과 희소 범주를 보고한다.",
+    "transfer": "서울 방송 AP 범주·낭독 음향 효과·영어 퍼지 규칙을 모두 자연대화의 검증된 성능으로 전용하지 않는다.",
+    "thresholds": "논문의 80–400Hz·200frame·30ms 등은 참고 설정이며 현재 대화 자료의 검증된 기본값으로 복사하지 않는다.",
+    "scope": "808건 검증 입력·634건 접점 미정 경로·677건 검토 시작 목록은 AP 전체 경계 정답이나 전수 음조 분류 표본이 아니다."
+  },
+  "literature_roles": {
+    "Won_KOINA": "측정·보정·정렬과 발화말 상승/하강 분류를 구분한다. 프로젝트 자체 AP/IP 규칙은 저자 도구의 공식 성능이 아니다.",
+    "Joo": "QF는 구조→음조, 지도 대조학습은 분절된 AP→음조 유형. 경계 정답 발견과 분절 실현 판정은 별도다.",
+    "Yi": "경계 인접 분절·음절의 시간/공간 단서와 휴지의 조건부 관계를 관찰할 설계 근거다. 특정 자음·낭독 결과를 모든 음운 현상으로 일반화하지 않는다.",
+    "Jun_Hatcher": "기술 단위와 초점·미시운율 혼입을 구분할 근거다. 상승을 새 AP로 자동 치환하지 않는다."
+  },
+  "allowed_now": ["부가 계약·검토 양식 작성", "기존 입력 ID·판·SHA 연결", "값을 채우지 않은 검토 준비 장부", "합성 단서 공유·준비 상태 시험"],
+  "after_explicit_start_only": ["새 음향 측정", "실제 AP/IP 재판정", "실제 윤곽/phone 모델 추론", "새 실현값 및 실현률 집계", "실자료 성능·시간 검증"]
+}

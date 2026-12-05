@@ -1,0 +1,46 @@
+---
+title: "연구 노트 제목"
+author: ""
+date: last-modified
+lang: ko
+format:
+  html:
+    embed-resources: true
+    toc: true
+    toc-depth: 3
+    number-sections: true
+execute:
+  echo: true
+  warning: false
+  message: false
+---
+
+## 연구 질문
+
+여기에 연구 질문과 이번 문서의 범위를 적습니다.
+
+## 자료와 방법
+
+- 원자료 위치, 동결 여부, 분석 단위를 기록합니다.
+- 외부 API, 자동 주석, 연구자 판정은 서로 구분합니다.
+
+## 분석
+
+```{r}
+#| label: setup
+#| include: false
+
+library(tidyverse)
+```
+
+```{r}
+#| label: example-summary
+
+data.frame(value = c(3, 5, 8, 13)) |> summarise(mean = mean(value), n = n())
+```
+
+## 재현 정보
+
+```{r}
+sessionInfo()
+```

@@ -1,0 +1,782 @@
+{
+  "schema": "aihub_text_download.v1",
+  "date": "2026-11-13",
+  "default_dataset": 71631,
+  "official_shell_source": "https://api.aihub.or.kr/api/aihubshell.do",
+  "official_shell_path": "scripts/vendor/aihubshell_0_6_20261113.sh",
+  "official_shell_sha256": "3475a89b89ca10cdebfd7ef0542ec54650759bd5c15491e4dc0da6c15d93390e",
+  "wsl_distribution": "Seoul-KOINA",
+  "datasets": [
+    {
+      "datasetkey": 71631,
+      "name": "성인 감정 자유대화",
+      "source_url": "https://api.aihub.or.kr/info/71631.do",
+      "http_status_observed": 502,
+      "listing_received": true,
+      "files": [
+        {
+          "filekey": 507721,
+          "filename": "TL_01.실내.zip",
+          "split": "Training",
+          "display_size": "97 MB",
+          "approx_MB_decimal": 97.0,
+          "exact_bytes": null,
+          "classification": "label_archive_by_file_tree",
+          "archive_contents_verified": false
+        },
+        {
+          "filekey": 507722,
+          "filename": "TL_02.실외.zip",
+          "split": "Training",
+          "display_size": "17 MB",
+          "approx_MB_decimal": 17.0,
+          "exact_bytes": null,
+          "classification": "label_archive_by_file_tree",
+          "archive_contents_verified": false
+        },
+        {
+          "filekey": 507725,
+          "filename": "VL_01.실내.zip",
+          "split": "Validation",
+          "display_size": "17 MB",
+          "approx_MB_decimal": 17.0,
+          "exact_bytes": null,
+          "classification": "label_archive_by_file_tree",
+          "archive_contents_verified": false
+        },
+        {
+          "filekey": 507726,
+          "filename": "VL_02.실외.zip",
+          "split": "Validation",
+          "display_size": "3 MB",
+          "approx_MB_decimal": 3.0,
+          "exact_bytes": null,
+          "classification": "label_archive_by_file_tree",
+          "archive_contents_verified": false
+        }
+      ],
+      "approx_MB_decimal": 134.0,
+      "two_speaker_subset_MB_decimal": null
+    },
+    {
+      "datasetkey": 109,
+      "name": "일반남녀 자유대화",
+      "source_url": "https://api.aihub.or.kr/info/109.do",
+      "http_status_observed": 502,
+      "listing_received": true,
+      "files": [
+        {
+          "filekey": 48715,
+          "filename": "1.AI챗봇_라벨링_자유대화(일반남여)_TRAINING.zip",
+          "split": "Training",
+          "display_size": "2 GB",
+          "approx_MB_decimal": 2000.0,
+          "exact_bytes": null,
+          "classification": "label_archive_by_file_tree",
+          "archive_contents_verified": false
+        },
+        {
+          "filekey": 48716,
+          "filename": "2.음성수집도구_라벨링_자유대화(일반남여)_TRAINING.zip",
+          "split": "Training",
+          "display_size": "814 MB",
+          "approx_MB_decimal": 814.0,
+          "exact_bytes": null,
+          "classification": "label_archive_by_file_tree",
+          "archive_contents_verified": false
+        },
+        {
+          "filekey": 48717,
+          "filename": "3.스튜디오_라벨링_자유대화(일반남여)_TRAINING.zip",
+          "split": "Training",
+          "display_size": "252 MB",
+          "approx_MB_decimal": 252.0,
+          "exact_bytes": null,
+          "classification": "label_archive_by_file_tree",
+          "archive_contents_verified": false
+        },
+        {
+          "filekey": 48657,
+          "filename": "1.AI챗봇_라벨링_자유대화(일반남여)_VALIDATION.zip",
+          "split": "Validation",
+          "display_size": "180 MB",
+          "approx_MB_decimal": 180.0,
+          "exact_bytes": null,
+          "classification": "label_archive_by_file_tree",
+          "archive_contents_verified": false
+        },
+        {
+          "filekey": 48658,
+          "filename": "2.음성수집도구_라벨링_자유대화(일반남여)_VALIDATION.zip.zip",
+          "split": "Validation",
+          "display_size": "105 MB",
+          "approx_MB_decimal": 105.0,
+          "exact_bytes": null,
+          "classification": "label_archive_by_file_tree",
+          "archive_contents_verified": false
+        },
+        {
+          "filekey": 48659,
+          "filename": "3.스튜디오_라벨링_자유대화(일반남여)_VALIDATION.zip",
+          "split": "Validation",
+          "display_size": "32 MB",
+          "approx_MB_decimal": 32.0,
+          "exact_bytes": null,
+          "classification": "label_archive_by_file_tree",
+          "archive_contents_verified": false
+        }
+      ],
+      "approx_MB_decimal": 3383.0,
+      "two_speaker_subset_MB_decimal": null
+    },
+    {
+      "datasetkey": 130,
+      "name": "한국인 대화음성",
+      "source_url": "https://api.aihub.or.kr/info/130.do",
+      "files": [
+        {
+          "filename": "life_10.tar.gz",
+          "filekey": 39506,
+          "split": "Training",
+          "display_size": "1 MB",
+          "approx_MB_decimal": 1.0,
+          "classification": "label_archive_by_parent_folder",
+          "archive_contents_verified": false
+        },
+        {
+          "filename": "life_01.tar.gz",
+          "filekey": 39497,
+          "split": "Training",
+          "display_size": "3 MB",
+          "approx_MB_decimal": 3.0,
+          "classification": "label_archive_by_parent_folder",
+          "archive_contents_verified": false
+        },
+        {
+          "filename": "life_02.tar.gz",
+          "filekey": 39498,
+          "split": "Training",
+          "display_size": "3 MB",
+          "approx_MB_decimal": 3.0,
+          "classification": "label_archive_by_parent_folder",
+          "archive_contents_verified": false
+        },
+        {
+          "filename": "life_03.tar.gz",
+          "filekey": 39499,
+          "split": "Training",
+          "display_size": "3 MB",
+          "approx_MB_decimal": 3.0,
+          "classification": "label_archive_by_parent_folder",
+          "archive_contents_verified": false
+        },
+        {
+          "filename": "life_04.tar.gz",
+          "filekey": 39500,
+          "split": "Training",
+          "display_size": "3 MB",
+          "approx_MB_decimal": 3.0,
+          "classification": "label_archive_by_parent_folder",
+          "archive_contents_verified": false
+        },
+        {
+          "filename": "life_05.tar.gz",
+          "filekey": 39501,
+          "split": "Training",
+          "display_size": "3 MB",
+          "approx_MB_decimal": 3.0,
+          "classification": "label_archive_by_parent_folder",
+          "archive_contents_verified": false
+        },
+        {
+          "filename": "life_06.tar.gz",
+          "filekey": 39502,
+          "split": "Training",
+          "display_size": "3 MB",
+          "approx_MB_decimal": 3.0,
+          "classification": "label_archive_by_parent_folder",
+          "archive_contents_verified": false
+        },
+        {
+          "filename": "life_07.tar.gz",
+          "filekey": 39503,
+          "split": "Training",
+          "display_size": "3 MB",
+          "approx_MB_decimal": 3.0,
+          "classification": "label_archive_by_parent_folder",
+          "archive_contents_verified": false
+        },
+        {
+          "filename": "life_08.tar.gz",
+          "filekey": 39504,
+          "split": "Training",
+          "display_size": "3 MB",
+          "approx_MB_decimal": 3.0,
+          "classification": "label_archive_by_parent_folder",
+          "archive_contents_verified": false
+        },
+        {
+          "filename": "life_09.tar.gz",
+          "filekey": 39505,
+          "split": "Training",
+          "display_size": "3 MB",
+          "approx_MB_decimal": 3.0,
+          "classification": "label_archive_by_parent_folder",
+          "archive_contents_verified": false
+        },
+        {
+          "filename": "weather_01.tar.gz",
+          "filekey": 39507,
+          "split": "Training",
+          "display_size": "3 MB",
+          "approx_MB_decimal": 3.0,
+          "classification": "label_archive_by_parent_folder",
+          "archive_contents_verified": false
+        },
+        {
+          "filename": "weather_02.tar.gz",
+          "filekey": 39508,
+          "split": "Training",
+          "display_size": "3 MB",
+          "approx_MB_decimal": 3.0,
+          "classification": "label_archive_by_parent_folder",
+          "archive_contents_verified": false
+        },
+        {
+          "filename": "weather_03.tar.gz",
+          "filekey": 39509,
+          "split": "Training",
+          "display_size": "267 KB",
+          "approx_MB_decimal": 0.267,
+          "classification": "label_archive_by_parent_folder",
+          "archive_contents_verified": false
+        },
+        {
+          "filename": "economy_01.tar.gz",
+          "filekey": 39510,
+          "split": "Training",
+          "display_size": "3 MB",
+          "approx_MB_decimal": 3.0,
+          "classification": "label_archive_by_parent_folder",
+          "archive_contents_verified": false
+        },
+        {
+          "filename": "economy_02.tar.gz",
+          "filekey": 39511,
+          "split": "Training",
+          "display_size": "3 MB",
+          "approx_MB_decimal": 3.0,
+          "classification": "label_archive_by_parent_folder",
+          "archive_contents_verified": false
+        },
+        {
+          "filename": "economy_03.tar.gz",
+          "filekey": 39512,
+          "split": "Training",
+          "display_size": "3 MB",
+          "approx_MB_decimal": 3.0,
+          "classification": "label_archive_by_parent_folder",
+          "archive_contents_verified": false
+        },
+        {
+          "filename": "economy_04.tar.gz",
+          "filekey": 39513,
+          "split": "Training",
+          "display_size": "1 MB",
+          "approx_MB_decimal": 1.0,
+          "classification": "label_archive_by_parent_folder",
+          "archive_contents_verified": false
+        },
+        {
+          "filename": "play_01.tar.gz",
+          "filekey": 39514,
+          "split": "Training",
+          "display_size": "3 MB",
+          "approx_MB_decimal": 3.0,
+          "classification": "label_archive_by_parent_folder",
+          "archive_contents_verified": false
+        },
+        {
+          "filename": "play_02.tar.gz",
+          "filekey": 39515,
+          "split": "Training",
+          "display_size": "799 KB",
+          "approx_MB_decimal": 0.799,
+          "classification": "label_archive_by_parent_folder",
+          "archive_contents_verified": false
+        },
+        {
+          "filename": "shopping_01.tar.gz",
+          "filekey": 39516,
+          "split": "Training",
+          "display_size": "3 MB",
+          "approx_MB_decimal": 3.0,
+          "classification": "label_archive_by_parent_folder",
+          "archive_contents_verified": false
+        },
+        {
+          "filename": "shopping_02.tar.gz",
+          "filekey": 39517,
+          "split": "Training",
+          "display_size": "787 KB",
+          "approx_MB_decimal": 0.787,
+          "classification": "label_archive_by_parent_folder",
+          "archive_contents_verified": false
+        },
+        {
+          "filename": "broadcast_01.tar.gz",
+          "filekey": 39487,
+          "split": "Training",
+          "display_size": "4 MB",
+          "approx_MB_decimal": 4.0,
+          "classification": "label_archive_by_parent_folder",
+          "archive_contents_verified": false
+        },
+        {
+          "filename": "broadcast_02.tar.gz",
+          "filekey": 39488,
+          "split": "Training",
+          "display_size": "5 MB",
+          "approx_MB_decimal": 5.0,
+          "classification": "label_archive_by_parent_folder",
+          "archive_contents_verified": false
+        },
+        {
+          "filename": "broadcast_03.tar.gz",
+          "filekey": 39489,
+          "split": "Training",
+          "display_size": "3 MB",
+          "approx_MB_decimal": 3.0,
+          "classification": "label_archive_by_parent_folder",
+          "archive_contents_verified": false
+        },
+        {
+          "filename": "broadcast_04.tar.gz",
+          "filekey": 39490,
+          "split": "Training",
+          "display_size": "4 MB",
+          "approx_MB_decimal": 4.0,
+          "classification": "label_archive_by_parent_folder",
+          "archive_contents_verified": false
+        },
+        {
+          "filename": "broadcast_05.tar.gz",
+          "filekey": 39491,
+          "split": "Training",
+          "display_size": "3 MB",
+          "approx_MB_decimal": 3.0,
+          "classification": "label_archive_by_parent_folder",
+          "archive_contents_verified": false
+        },
+        {
+          "filename": "hobby_01.tar.gz",
+          "filekey": 39492,
+          "split": "Training",
+          "display_size": "3 MB",
+          "approx_MB_decimal": 3.0,
+          "classification": "label_archive_by_parent_folder",
+          "archive_contents_verified": false
+        },
+        {
+          "filename": "dialog_01.tar.gz",
+          "filekey": 39493,
+          "split": "Training",
+          "display_size": "3 MB",
+          "approx_MB_decimal": 3.0,
+          "classification": "label_archive_by_parent_folder",
+          "archive_contents_verified": false
+        },
+        {
+          "filename": "dialog_02.tar.gz",
+          "filekey": 39494,
+          "split": "Training",
+          "display_size": "3 MB",
+          "approx_MB_decimal": 3.0,
+          "classification": "label_archive_by_parent_folder",
+          "archive_contents_verified": false
+        },
+        {
+          "filename": "dialog_03.tar.gz",
+          "filekey": 39495,
+          "split": "Training",
+          "display_size": "3 MB",
+          "approx_MB_decimal": 3.0,
+          "classification": "label_archive_by_parent_folder",
+          "archive_contents_verified": false
+        },
+        {
+          "filename": "dialog_04.tar.gz",
+          "filekey": 39496,
+          "split": "Training",
+          "display_size": "1 MB",
+          "approx_MB_decimal": 1.0,
+          "classification": "label_archive_by_parent_folder",
+          "archive_contents_verified": false
+        },
+        {
+          "filename": "play_01.tar.gz",
+          "filekey": 39455,
+          "split": "Validation",
+          "display_size": "224 KB",
+          "approx_MB_decimal": 0.224,
+          "classification": "label_archive_by_parent_folder",
+          "archive_contents_verified": false
+        },
+        {
+          "filename": "shopping_01.tar.gz",
+          "filekey": 39456,
+          "split": "Validation",
+          "display_size": "229 KB",
+          "approx_MB_decimal": 0.229,
+          "classification": "label_archive_by_parent_folder",
+          "archive_contents_verified": false
+        },
+        {
+          "filename": "broadcast_01.tar.gz",
+          "filekey": 39449,
+          "split": "Validation",
+          "display_size": "1 MB",
+          "approx_MB_decimal": 1.0,
+          "classification": "label_archive_by_parent_folder",
+          "archive_contents_verified": false
+        },
+        {
+          "filename": "hobby_01.tar.gz",
+          "filekey": 39450,
+          "split": "Validation",
+          "display_size": "152 KB",
+          "approx_MB_decimal": 0.152,
+          "classification": "label_archive_by_parent_folder",
+          "archive_contents_verified": false
+        },
+        {
+          "filename": "dialog_01.tar.gz",
+          "filekey": 39451,
+          "split": "Validation",
+          "display_size": "596 KB",
+          "approx_MB_decimal": 0.596,
+          "classification": "label_archive_by_parent_folder",
+          "archive_contents_verified": false
+        },
+        {
+          "filename": "life_01.tar.gz",
+          "filekey": 39452,
+          "split": "Validation",
+          "display_size": "2 MB",
+          "approx_MB_decimal": 2.0,
+          "classification": "label_archive_by_parent_folder",
+          "archive_contents_verified": false
+        },
+        {
+          "filename": "weather_01.tar.gz",
+          "filekey": 39453,
+          "split": "Validation",
+          "display_size": "386 KB",
+          "approx_MB_decimal": 0.386,
+          "classification": "label_archive_by_parent_folder",
+          "archive_contents_verified": false
+        },
+        {
+          "filename": "economy_01.tar.gz",
+          "filekey": 39454,
+          "split": "Validation",
+          "display_size": "603 KB",
+          "approx_MB_decimal": 0.603,
+          "classification": "label_archive_by_parent_folder",
+          "archive_contents_verified": false
+        }
+      ],
+      "approx_MB_decimal": 89.043
+    },
+    {
+      "datasetkey": 118,
+      "name": "강원도 방언",
+      "source_url": "https://api.aihub.or.kr/info/118.do",
+      "http_status_observed": 502,
+      "listing_received": true,
+      "files": [
+        {
+          "filekey": 572551,
+          "filename": "(비식별화완료)(new3)강원도_학습데이터_1.zip",
+          "split": "Training",
+          "display_size": "192 MB",
+          "approx_MB_decimal": 192.0,
+          "exact_bytes": null,
+          "classification": "label_archive_by_file_tree",
+          "archive_contents_verified": false
+        },
+        {
+          "filekey": 572589,
+          "filename": "(비식별화완료)(new3)강원도_학습데이터_2.zip",
+          "split": "Validation",
+          "display_size": "36 MB",
+          "approx_MB_decimal": 36.0,
+          "exact_bytes": null,
+          "classification": "label_archive_by_file_tree",
+          "archive_contents_verified": false
+        }
+      ],
+      "approx_MB_decimal": 228.0,
+      "two_speaker_subset_MB_decimal": null
+    },
+    {
+      "datasetkey": 119,
+      "name": "경상도 방언",
+      "source_url": "https://api.aihub.or.kr/info/119.do",
+      "http_status_observed": 502,
+      "listing_received": true,
+      "files": [
+        {
+          "filekey": 572701,
+          "filename": "(비식별화완료)경상도_학습데이터_1.zip",
+          "split": "Training",
+          "display_size": "308 MB",
+          "approx_MB_decimal": 308.0,
+          "exact_bytes": null,
+          "classification": "label_archive_by_file_tree",
+          "archive_contents_verified": false
+        },
+        {
+          "filekey": 572713,
+          "filename": "(비식별화완료)경상도_학습데이터_2.zip",
+          "split": "Validation",
+          "display_size": "32 MB",
+          "approx_MB_decimal": 32.0,
+          "exact_bytes": null,
+          "classification": "label_archive_by_file_tree",
+          "archive_contents_verified": false
+        }
+      ],
+      "approx_MB_decimal": 340.0,
+      "two_speaker_subset_MB_decimal": null
+    },
+    {
+      "datasetkey": 120,
+      "name": "전라도 방언",
+      "source_url": "https://api.aihub.or.kr/info/120.do",
+      "http_status_observed": 502,
+      "listing_received": true,
+      "files": [
+        {
+          "filekey": 575077,
+          "filename": "(비식별화완료_json추가)전라도_학습데이터_1.zip",
+          "split": "Training",
+          "display_size": "283 MB",
+          "approx_MB_decimal": 283.0,
+          "exact_bytes": null,
+          "classification": "label_archive_by_file_tree",
+          "archive_contents_verified": false
+        },
+        {
+          "filekey": 572654,
+          "filename": "(비식별화완료)전라도_학습데이터_2.zip",
+          "split": "Validation",
+          "display_size": "42 MB",
+          "approx_MB_decimal": 42.0,
+          "exact_bytes": null,
+          "classification": "label_archive_by_file_tree",
+          "archive_contents_verified": false
+        }
+      ],
+      "approx_MB_decimal": 325.0,
+      "two_speaker_subset_MB_decimal": null
+    },
+    {
+      "datasetkey": 121,
+      "name": "제주도 방언",
+      "source_url": "https://api.aihub.or.kr/info/121.do",
+      "http_status_observed": 502,
+      "listing_received": true,
+      "files": [
+        {
+          "filekey": 572660,
+          "filename": "(비식별화완료)제주도_학습용데이터_1.zip",
+          "split": "Training",
+          "display_size": "322 MB",
+          "approx_MB_decimal": 322.0,
+          "exact_bytes": null,
+          "classification": "label_archive_by_file_tree",
+          "archive_contents_verified": false
+        },
+        {
+          "filekey": 572694,
+          "filename": "(비식별화완료)제주도_학습용데이터_3.zip",
+          "split": "Validation",
+          "display_size": "38 MB",
+          "approx_MB_decimal": 38.0,
+          "exact_bytes": null,
+          "classification": "label_archive_by_file_tree",
+          "archive_contents_verified": false
+        }
+      ],
+      "approx_MB_decimal": 360.0,
+      "two_speaker_subset_MB_decimal": null
+    },
+    {
+      "datasetkey": 122,
+      "name": "충청도 방언",
+      "source_url": "https://api.aihub.or.kr/info/122.do",
+      "http_status_observed": 502,
+      "listing_received": true,
+      "files": [
+        {
+          "filekey": 572595,
+          "filename": "(비식별화완료)충청도_학습데이터_1.zip",
+          "split": "Training",
+          "display_size": "295 MB",
+          "approx_MB_decimal": 295.0,
+          "exact_bytes": null,
+          "classification": "label_archive_by_file_tree",
+          "archive_contents_verified": false
+        },
+        {
+          "filekey": 572609,
+          "filename": "(비식별화완료)충청도_학습데이터.zip",
+          "split": "Training",
+          "display_size": "18 MB",
+          "approx_MB_decimal": 18.0,
+          "exact_bytes": null,
+          "classification": "label_archive_by_file_tree",
+          "archive_contents_verified": false
+        },
+        {
+          "filekey": 572612,
+          "filename": "(비식별화완료)충청도_학습데이터_2.zip",
+          "split": "Validation",
+          "display_size": "36 MB",
+          "approx_MB_decimal": 36.0,
+          "exact_bytes": null,
+          "classification": "label_archive_by_file_tree",
+          "archive_contents_verified": false
+        }
+      ],
+      "approx_MB_decimal": 349.0,
+      "two_speaker_subset_MB_decimal": null
+    },
+    {
+      "datasetkey": 71517,
+      "name": "중·노년 강원·경상",
+      "source_url": "https://api.aihub.or.kr/info/71517.do",
+      "http_status_observed": 502,
+      "listing_received": true,
+      "files": [
+        {
+          "filekey": 538315,
+          "filename": "TL_02. 경상도_03. 2인발화.zip",
+          "split": "Training",
+          "display_size": "472 MB",
+          "approx_MB_decimal": 472.0,
+          "exact_bytes": null,
+          "classification": "label_archive_by_file_tree",
+          "archive_contents_verified": false
+        },
+        {
+          "filekey": 538312,
+          "filename": "TL_01. 강원도_03. 2인발화.zip",
+          "split": "Training",
+          "display_size": "319 MB",
+          "approx_MB_decimal": 319.0,
+          "exact_bytes": null,
+          "classification": "label_archive_by_file_tree",
+          "archive_contents_verified": false
+        },
+        {
+          "filekey": 538324,
+          "filename": "VL_01. 강원도_03. 2인발화.zip",
+          "split": "Validation",
+          "display_size": "35 MB",
+          "approx_MB_decimal": 35.0,
+          "exact_bytes": null,
+          "classification": "label_archive_by_file_tree",
+          "archive_contents_verified": false
+        },
+        {
+          "filekey": 538327,
+          "filename": "VL_02. 경상도_03. 2인발화.zip",
+          "split": "Validation",
+          "display_size": "58 MB",
+          "approx_MB_decimal": 58.0,
+          "exact_bytes": null,
+          "classification": "label_archive_by_file_tree",
+          "archive_contents_verified": false
+        }
+      ],
+      "approx_MB_decimal": 884.0,
+      "two_speaker_subset_MB_decimal": 884.0,
+      "scope": "two_speaker_only"
+    },
+    {
+      "datasetkey": 71558,
+      "name": "중·노년 충청·전라·제주",
+      "source_url": "https://api.aihub.or.kr/info/71558.do",
+      "http_status_observed": 502,
+      "listing_received": true,
+      "files": [
+        {
+          "filekey": 572526,
+          "filename": "(비식별화완료)TL_01. 충청도_03. 2인발화.zip",
+          "split": "Training",
+          "display_size": "334 MB",
+          "approx_MB_decimal": 334.0,
+          "exact_bytes": null,
+          "classification": "label_archive_by_file_tree",
+          "archive_contents_verified": false
+        },
+        {
+          "filekey": 572529,
+          "filename": "(비식별화완료)TL_02. 전라도_03. 2인발화.zip",
+          "split": "Training",
+          "display_size": "387 MB",
+          "approx_MB_decimal": 387.0,
+          "exact_bytes": null,
+          "classification": "label_archive_by_file_tree",
+          "archive_contents_verified": false
+        },
+        {
+          "filekey": 572532,
+          "filename": "(비식별화완료)TL_03. 제주도_03. 2인발화.zip",
+          "split": "Training",
+          "display_size": "83 MB",
+          "approx_MB_decimal": 83.0,
+          "exact_bytes": null,
+          "classification": "label_archive_by_file_tree",
+          "archive_contents_verified": false
+        },
+        {
+          "filekey": 572544,
+          "filename": "(비식별화완료)VL_01. 충청도_03. 2인발화.zip",
+          "split": "Validation",
+          "display_size": "31 MB",
+          "approx_MB_decimal": 31.0,
+          "exact_bytes": null,
+          "classification": "label_archive_by_file_tree",
+          "archive_contents_verified": false
+        },
+        {
+          "filekey": 572547,
+          "filename": "(비식별화완료)VL_02. 전라도_03. 2인발화.zip",
+          "split": "Validation",
+          "display_size": "65 MB",
+          "approx_MB_decimal": 65.0,
+          "exact_bytes": null,
+          "classification": "label_archive_by_file_tree",
+          "archive_contents_verified": false
+        },
+        {
+          "filekey": 572550,
+          "filename": "(비식별화완료)VL_03. 제주도_03. 2인발화.zip",
+          "split": "Validation",
+          "display_size": "9 MB",
+          "approx_MB_decimal": 9.0,
+          "exact_bytes": null,
+          "classification": "label_archive_by_file_tree",
+          "archive_contents_verified": false
+        }
+      ],
+      "approx_MB_decimal": 909.0,
+      "two_speaker_subset_MB_decimal": 909.0,
+      "scope": "two_speaker_only"
+    }
+  ],
+  "authorization": "2026-11-13 user requested download of ten datasets; middle-old dialect limited to two-speaker labels"
+}

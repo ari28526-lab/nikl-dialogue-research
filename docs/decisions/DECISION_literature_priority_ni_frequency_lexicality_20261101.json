@@ -1,0 +1,16 @@
+{
+  "date": "2026-11-01",
+  "status": "reading_axis_confirmed_order_proposed",
+  "user_confirmed_reading_axis": "ㄴ삽입·빈도·어휘성 중심",
+  "proposed_reading_order": [
+    {"priority": 1, "work": "Song and Dalola (2024), Exemplar Entrenchment and Effects of Word Familiarity in Korean /n/-insertion", "purpose": "Separate individual familiarity from corpus frequency and examine social variation."},
+    {"priority": 2, "work": "Lee and Kapatsinski, Frequency Effects in Morphologisation of Korean /n/-Epenthesis", "version": "Locally labelled 2015 manuscript; publication year and version require separate verification.", "purpose": "Examine whole-word frequency, constituent-specific effects, lexical strata and productivity."},
+    {"priority": 3, "work": "Jun (2021), Morphophonological gradience in Korean n-insertion", "purpose": "Map gradient morphological and phonological conditions and their interactions."},
+    {"priority": 4, "work": "Jun (2015), Korean n-insertion: a mismatch between data and learning", "purpose": "Compare lexical distributions with novel-word generalization."}
+  ],
+  "deferred_comparison_reading": ["Kwon (2026) Cornell dissertation", "Jeon (2023) compound tensification"],
+  "distinctions_to_preserve": ["Corpus frequency versus speaker-rated familiarity", "Real-word versus novel-word status", "Lexical stratum versus morphological structure", "Whole-word versus constituent frequency", "Lexical distribution versus productive generalization"],
+  "candidate_research_question_not_yet_adopted": "Does a frequency effect on Korean n-insertion remain after controlling speaker familiarity, constituent identity, lexical stratum and phonological environment?",
+  "not_authorized_by_this_reading_choice": ["Final research question adoption", "Primary corpus selection", "Frequency unit or final sample-size selection", "Automatic propagation of corpus judgments", "Readray folder changes or paid regeneration"],
+  "evidence_review_scope": "Existing local phenomenon and seminar folders, selected PDF openings, saved Readray drafts, and primary publication or author-hosted sources; not a new exhaustive literature search."
+}

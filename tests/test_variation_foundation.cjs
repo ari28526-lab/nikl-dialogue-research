@@ -1,0 +1,22 @@
+const assert=require('node:assert/strict'),fs=require('node:fs');
+const F=require('../apps/variation_review/foundation_core.js');
+const b=JSON.parse(fs.readFileSync('outputs/reviews/variation_research_foundation_20261111/exploration_bundle.json','utf8'));
+let passed=0;function test(name,fn){fn();passed++;console.log('PASS '+name);}
+const r=b.records[0],value={...F.empty(),state:'진행 중',segment:'합성시험_실자료아님',reviewer:'synthetic_test'};
+let events=F.append(b,[],r.id,value,'test1','2026-11-11T00:00:00Z');
+test('pilot and next are separate',()=>{assert.equal(F.filter(b,[],{pack:'pilot'}).length,8);assert.equal(F.filter(b,[],{pack:'next'}).length,64);});
+test('empty output is null rate',()=>{const s=F.summary(F.filter(b,[],{query:'ABSENT_1234'}),[]);assert.equal(s.candidates,0);assert.equal(s.realization_rate,null);});
+test('known missing frequency excludes zero confusion',()=>{const missing=F.filter(b,[],{frequency_missing:'missing'});assert.equal(missing.length,45);assert.equal(F.filter(b,[],{frequency_min:'0'}).length,763);});
+test('metadata filters and joins',()=>{const rows=F.filter(b,[],{corpus:'seoul',kind:'tense'});assert.equal(rows.length,16);assert(rows.every(r=>r.subtype==='post_obstruent_candidate'));assert.equal(F.summary(b.records,[]).sources,84);});
+test('append retains prior judgment',()=>{const next=F.append(b,events,r.id,{...value,note:'revision 2'},'test2','2026-11-11T00:01:00Z');assert.equal(next.length,2);assert.equal(next[0].value.note,'');assert.equal(F.latest(next,r.id).note,'revision 2');});
+test('round trip idempotent',()=>{assert.deepEqual(F.merge(b,events,{schema:F.schema,events:JSON.parse(JSON.stringify(events))}),events);});
+test('stale revision and SHA rejected atomically',()=>{for(const field of ['revision','sha']){const bad=JSON.parse(JSON.stringify(events));bad[0][field]='bad';assert.throws(()=>F.merge(b,[],{schema:F.schema,events:bad}));}assert.equal(events.length,1);});
+test('conflicting branch rejected without losing records',()=>{const other=F.append(b,[],r.id,{...value,note:'other'},'other','2026-11-11T00:00:01Z');assert.throws(()=>F.merge(b,events,{schema:F.schema,events:other}));assert.equal(events[0].event_id,'test1');});
+test('legacy imported and conflicting legacy preserved',()=>{const data={version:b.version,answers:{[r.id]:{state:'진행 중',boundary:'미정',segment:'',note:'old',revision:r.revision,sha:r.sha}}};const imported=F.legacy(b,[],data);assert.equal(F.latest(imported,r.id).note,'old');data.answers[r.id].note='changed';assert.throws(()=>F.legacy(b,imported,data));assert.equal(F.latest(imported,r.id).note,'old');});
+test('duplicate event IDs and invalid labels rejected',()=>{assert.throws(()=>F.validateEvents(b,[...events,...events]));assert.throws(()=>F.append(b,events,r.id,{...value,boundary:'fake'},'test3','2026-11-11T00:00:00Z'));});
+test('same morph pair never counts as confirmed lexeme',()=>{const rows=F.filter(b,[],{combination_key:r.combination_key});assert(rows.length>=1);assert.equal(F.summary(rows,[]).confirmed_lexemes,0);});
+test('two raters and layers preserve parallel chains',()=>{const a=F.append(b,[],r.id,value,'a','2026-11-11T00:00:00Z',null,{reviewer:'A',layer:'boundary'});const c=F.append(b,[],r.id,value,'c','2026-11-11T00:00:00Z',null,{reviewer:'B',layer:'boundary'});const merged=F.merge(b,a,{schema:F.schema,events:c});assert.equal(merged.length,2);assert.equal(F.streamEvents(merged,'A','boundary').length,1);const second=F.append(b,merged,r.id,value,'d','2026-11-11T00:01:00Z',null,{reviewer:'A',layer:'segment'});assert.equal(second[2].previous,null);});
+test('legacy missing timestamp remains unknown',()=>{const e=F.legacy(b,[],{version:b.version,answers:{[r.id]:{state:'진행 중',boundary:'미정',segment:'',note:'',revision:r.revision,sha:r.sha}}});assert.equal(e[0].at,null);assert.equal(e[0].timestamp_status,'unknown_legacy');});
+test('equivalent reordered event keys merge',()=>{const e=Object.fromEntries(Object.entries(events[0]).reverse());assert.equal(F.merge(b,events,{schema:F.schema,events:[e]}).length,1);});
+test('missing frequency and invalid minimum',()=>{const row={...r};delete row.left_frequency;const small={...b,records:[row]};assert.equal(F.filter(small,[],{frequency_missing:'missing'}).length,1);assert.throws(()=>F.filter(small,[],{frequency_min:'bad'}));});
+console.log(JSON.stringify({status:'passed',tests:passed,synthetic_annotations_only:true}));

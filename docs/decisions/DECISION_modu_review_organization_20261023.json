@@ -1,0 +1,22 @@
+{
+  "schema": "modu_review_organization_decision.v1",
+  "at": "2026-10-23T14:18:28.191642+09:00",
+  "authority": "사용자: 검토를 일단 조직해서 할 수 있게 진행",
+  "scope": "완료된 24소스 소량 표본의 검토 조직과 첫 사례 준비. 전수 재개 승인이 아님.",
+  "approach": "검토 쟁점별 상위 탐색 → 어휘별 실제 분석 대안 → 같은 문서의 앞뒤 문맥 → 출현별 판단",
+  "primary_queues": 9,
+  "occurrences": 72445,
+  "initial_cards": 45,
+  "limits": [
+    "상위 POS 유형은 검토 탐색 기준이며 언어학적 동등성·정답·연구 빈도 유형이 아님.",
+    "형태 판단 뒤 의미 후보 설명과 적용 근거를 다시 검토한다.",
+    "대표 판단 자동 전파와 전수 재개는 하지 않는다.",
+    "기존 별도 대화의 판단 장부는 수정하지 않는다."
+  ],
+  "outputs": [
+    "outputs/reviews/modu_organized_20261023/REVIEW.html",
+    "outputs/reviews/modu_organized_20261023/REVIEW_PACKET.json",
+    "outputs/reviews/modu_organized_20261023/AUDIT.json"
+  ],
+  "next_step": "R01-01의 사용자 형태 판단을 해당 출현의 별도 장부에 기록한다."
+}

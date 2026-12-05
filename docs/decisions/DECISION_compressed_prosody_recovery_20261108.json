@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-08",
+  "status": "running_validated_compressed_recovery",
+  "reason": "보관 외장하드의 실측 쓰기가 약 1~4MB/s로 느려 대용량 WAL의 그대로 복사가 병목이었다.",
+  "observed_compression_probe": {"sample_raw_bytes":50331648,"lossless_compressed_ratio":0.32451560099919635,"full_file_ratio_not_yet_measured":true},
+  "entry": "scripts/python/prosody_compressed_recovery.py",
+  "changes": [
+    "이미 검증된 DB 본체 사본은 재사용한다.",
+    "WAL은 gzip으로 보존하되 전체를 다시 풀어 원본 바이트 수·SHA·CRC를 검증한다.",
+    "논리 복구는 내부 작업 공간에서 수행하고 전체 무결성·구조·표 계수를 대조한다.",
+    "원본과 검증된 물리 보관본·논리 복구본이 일치한 뒤 F의 정확히 허용된 세 파일만 정리하고 DB를 복원한다.",
+    "기존 미완료 사본은 보존한다.",
+    "F 복원 검증 뒤 내부 논리 복구본도 별도 압축 보관·검증한 다음 내부 임시 사본을 정리한다."
+  ],
+  "validation": {"safety_tests_passed":4,"actual_existing_cases":23,"all_eight_table_content_equal":true,"physical_gzip_WAL_verified":true},
+  "continuation": "준비 점검과 사용자 승인에 따른 자동 운율 재개 실행기를 그대로 연결했다. 다른 구판 복사는 우선 복구 동안 대기한다.",
+  "originals_deleted_at_transition": false,
+  "prosody_started_at_transition": false
+}

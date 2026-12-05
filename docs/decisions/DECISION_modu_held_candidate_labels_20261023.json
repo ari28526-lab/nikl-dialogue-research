@@ -1,0 +1,13 @@
+{
+  "user_words": "보류_보조용언후보 이런식으로 표시하면 어떨까?",
+  "label": "보류_보조용언후보",
+  "scope": "POS-006-round-02#1",
+  "status": "held",
+  "confirmed_pos": null,
+  "candidate_pos": [
+    "VX"
+  ],
+  "principle": "Store review status, candidate analysis and reason separately; candidate is not a confirmed POS.",
+  "required_evidence": "audio_transcription_check",
+  "automatic_propagation": false
+}

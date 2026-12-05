@@ -1,0 +1,42 @@
+{
+  "schema": "research_review_intent.v1",
+  "date": "2026-11-01",
+  "status": "user_goal_recorded_review_design_proposed",
+  "user_words": "빈도 사전까지 만들고 싶기 때문에 사실 이 작업이 너무 오래 걸리지만 않으면 어느정도 꼭 하고 싶어",
+  "confirmed_goal": "Prepare morphology and dictionary-group judgments sufficient to support a frequency dictionary, with manageable manual effort.",
+  "existing_agreements": [
+    "Smallest linguistically and dictionary-supported components, retaining whole-word identity and POS.",
+    "Prioritize two-syllable Sino-Korean decomposition; character identity alone is insufficient.",
+    "Noun, verb and adjective homonyms use frozen UrimalSam Group IDs; detailed senses within a group are not mandatory.",
+    "POS, discourse function, contraction and construction are separate linked annotations.",
+    "Uncertainty remains explicit; representative judgments do not automatically propagate."
+  ],
+  "proposed_review_axes": [
+    "Transcription or source alignment uncertainty affecting token identity",
+    "Component boundaries and whole-word links",
+    "POS and POS subtype",
+    "Lemma and surface/contraction mapping",
+    "Dictionary Group identity after morphology changes",
+    "Discourse functions and expression spans",
+    "Constructions and their functions",
+    "Dictionary unmatched items and eligibility/exclusion",
+    "Frequency counting units, population and unresolved-count accounting"
+  ],
+  "proposed_effort_control": [
+    "Prioritize frequent types and disagreements that change frequency allocation.",
+    "Review representative and contrasting contexts; broader application requires an explicit scope and validation.",
+    "Keep machine-provisional, human-confirmed and unresolved counts distinguishable.",
+    "Measure actual review throughput and rule coverage before estimating completion time."
+  ],
+  "unresolved": [
+    "Frequency dictionary corpus scope and target POS coverage, including functional morphemes and proper nouns.",
+    "Primary counting layer, component and whole-word companion tables, normalization and dispersion fields.",
+    "Inclusion rules for dialect, foreign words, repetitions, repairs, incomplete forms and non-speech symbols.",
+    "Acceptable validation standard and provisional/unresolved coverage for the first release.",
+    "Time budget and which discourse or construction details can be deferred.",
+    "Review app implementation, access and synchronization design."
+  ],
+  "production_resume_authorized": false,
+  "bulk_judgment_propagation_authorized": false,
+  "new_human_case_judgments": 0
+}

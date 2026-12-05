@@ -31,7 +31,7 @@ class PortableEngine {
       if(!candidate)throw Error('이 사례의 사전 후보를 선택하세요.');
       const allowed=[card.provisional_pos,card.assistant_proposal?.proposed_pos].filter(Boolean);
       if(!allowed.includes(d.pos)||d.morphology_confirmed!==true)throw Error('표적 품사를 확인하세요. 새 분석은 보류 메모로 남기세요.');
-      const expected={NNG:['명사'],NNP:['명사'],NNB:['명사','의존 명사'],VV:['동사'],VA:['형용사']}[d.pos]||[];
+      const expected=card.applicable_dictionary_pos||{NNG:['명사'],NNP:['명사'],NNB:['명사','의존 명사'],VV:['동사'],VA:['형용사']}[d.pos]||[];
       if(!(candidate.entries||[]).some(e=>expected.includes(e.pos)))throw Error('품사와 사전 후보가 일치하지 않습니다.');
     } else d.group_id=null;
     if(ids.length>1&&(typeof scope!=='string'||!scope.trim()))throw Error('선택 범위의 적용 조건을 적어 주세요.');
@@ -84,7 +84,7 @@ class PortableEngine {
       combined.set(event.id,event);
     }
     if(combined.size>20000)throw Error('묶음의 답변 수가 너무 많습니다. 새 묶음을 준비하세요.');
-    const next=new PortableEngine(this.packet),pending=new Map(combined);
+    const next=new this.constructor(this.packet),pending=new Map(combined);
     while(pending.size) {
       const ready=[...pending].filter(([,e])=>e.parents&&Object.values(e.parents).every(p=>p==='base'||next.eventMap.has(p))).sort(([a],[b])=>a.localeCompare(b));
       if(!ready.length)throw Error('선행 답변이 빠졌거나 순환합니다. 전체 답변 파일을 불러오세요.');
