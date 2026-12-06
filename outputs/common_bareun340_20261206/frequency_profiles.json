@@ -1,0 +1,731 @@
+{
+  "analysis_label": "서울·모두 바른 3.4 공통 분석판 · AI Hub 기존 로컬 바른판",
+  "profile": {
+    "word": {
+      "totals": {
+        "seoul": 239269,
+        "modu": 28841679,
+        "aihub": 149716163
+      },
+      "distinct": {
+        "seoul": 13792,
+        "modu": 180036,
+        "aihub": 827457
+      },
+      "all_three_shared_top": {
+        "100": 76,
+        "1000": 679
+      },
+      "pairs": {
+        "seoul/modu": {
+          "distribution_overlap_pct": 74.35,
+          "shared_top": {
+            "100": 83,
+            "1000": 750
+          }
+        },
+        "seoul/aihub": {
+          "distribution_overlap_pct": 70.74,
+          "shared_top": {
+            "100": 78,
+            "1000": 729
+          }
+        },
+        "modu/aihub": {
+          "distribution_overlap_pct": 82.35,
+          "shared_top": {
+            "100": 89,
+            "1000": 814
+          }
+        }
+      },
+      "similar_examples": [
+        {
+          "form": "그거",
+          "pos": "NP",
+          "raw": {
+            "seoul": 1584,
+            "modu": 190422,
+            "aihub": 965930
+          },
+          "per_million": {
+            "seoul": 6620.2,
+            "modu": 6602.3,
+            "aihub": 6451.7
+          },
+          "ratio": 1.03,
+          "shared_top100": true
+        },
+        {
+          "form": "아니다",
+          "pos": "VCN",
+          "raw": {
+            "seoul": 1233,
+            "modu": 143020,
+            "aihub": 754673
+          },
+          "per_million": {
+            "seoul": 5153.2,
+            "modu": 4958.8,
+            "aihub": 5040.7
+          },
+          "ratio": 1.04,
+          "shared_top100": true
+        },
+        {
+          "form": "잘",
+          "pos": "MAG",
+          "raw": {
+            "seoul": 872,
+            "modu": 98361,
+            "aihub": 528883
+          },
+          "per_million": {
+            "seoul": 3644.4,
+            "modu": 3410.4,
+            "aihub": 3532.6
+          },
+          "ratio": 1.07,
+          "shared_top100": true
+        },
+        {
+          "form": "하다",
+          "pos": "VV",
+          "raw": {
+            "seoul": 6687,
+            "modu": 844087,
+            "aihub": 3942381
+          },
+          "per_million": {
+            "seoul": 27947.6,
+            "modu": 29266.2,
+            "aihub": 26332.4
+          },
+          "ratio": 1.11,
+          "shared_top100": true
+        },
+        {
+          "form": "가다",
+          "pos": "VV",
+          "raw": {
+            "seoul": 2551,
+            "modu": 284805,
+            "aihub": 1421180
+          },
+          "per_million": {
+            "seoul": 10661.6,
+            "modu": 9874.8,
+            "aihub": 9492.5
+          },
+          "ratio": 1.12,
+          "shared_top100": true
+        },
+        {
+          "form": "되다",
+          "pos": "VV",
+          "raw": {
+            "seoul": 2548,
+            "modu": 344027,
+            "aihub": 1583905
+          },
+          "per_million": {
+            "seoul": 10649.1,
+            "modu": 11928.1,
+            "aihub": 10579.4
+          },
+          "ratio": 1.13,
+          "shared_top100": true
+        },
+        {
+          "form": "집",
+          "pos": "NNG",
+          "raw": {
+            "seoul": 580,
+            "modu": 61619,
+            "aihub": 338922
+          },
+          "per_million": {
+            "seoul": 2424.0,
+            "modu": 2136.5,
+            "aihub": 2263.8
+          },
+          "ratio": 1.13,
+          "shared_top100": true
+        },
+        {
+          "form": "그",
+          "pos": "MM",
+          "raw": {
+            "seoul": 1541,
+            "modu": 214097,
+            "aihub": 1021194
+          },
+          "per_million": {
+            "seoul": 6440.4,
+            "modu": 7423.2,
+            "aihub": 6820.9
+          },
+          "ratio": 1.15,
+          "shared_top100": true
+        }
+      ],
+      "different_examples": [
+        {
+          "form": "으",
+          "pos": "IC",
+          "raw": {
+            "seoul": 653,
+            "modu": 3031,
+            "aihub": 9271
+          },
+          "per_million": {
+            "seoul": 2729.1,
+            "modu": 105.1,
+            "aihub": 61.9
+          },
+          "ratio": 44.07,
+          "shared_top100": false
+        },
+        {
+          "form": "에",
+          "pos": "IC",
+          "raw": {
+            "seoul": 1313,
+            "modu": 13152,
+            "aihub": 34480
+          },
+          "per_million": {
+            "seoul": 5487.5,
+            "modu": 456.0,
+            "aihub": 230.3
+          },
+          "ratio": 23.83,
+          "shared_top100": false
+        },
+        {
+          "form": "네",
+          "pos": "IC",
+          "raw": {
+            "seoul": 4191,
+            "modu": 29060,
+            "aihub": 254847
+          },
+          "per_million": {
+            "seoul": 17515.9,
+            "modu": 1007.6,
+            "aihub": 1702.2
+          },
+          "ratio": 17.38,
+          "shared_top100": false
+        },
+        {
+          "form": "예",
+          "pos": "IC",
+          "raw": {
+            "seoul": 1492,
+            "modu": 12603,
+            "aihub": 109512
+          },
+          "per_million": {
+            "seoul": 6235.7,
+            "modu": 437.0,
+            "aihub": 731.5
+          },
+          "ratio": 14.27,
+          "shared_top100": false
+        },
+        {
+          "form": "인제",
+          "pos": "IC",
+          "raw": {
+            "seoul": 797,
+            "modu": 29786,
+            "aihub": 38283
+          },
+          "per_million": {
+            "seoul": 3331.0,
+            "modu": 1032.7,
+            "aihub": 255.7
+          },
+          "ratio": 13.03,
+          "shared_top100": false
+        },
+        {
+          "form": "나",
+          "pos": "NP",
+          "raw": {
+            "seoul": 404,
+            "modu": 340076,
+            "aihub": 1741955
+          },
+          "per_million": {
+            "seoul": 1688.5,
+            "modu": 11791.1,
+            "aihub": 11635.0
+          },
+          "ratio": 6.98,
+          "shared_top100": true
+        },
+        {
+          "form": "저희",
+          "pos": "NP",
+          "raw": {
+            "seoul": 821,
+            "modu": 22123,
+            "aihub": 75882
+          },
+          "per_million": {
+            "seoul": 3431.3,
+            "modu": 767.0,
+            "aihub": 506.8
+          },
+          "ratio": 6.77,
+          "shared_top100": false
+        },
+        {
+          "form": "그러니까",
+          "pos": "MAJ",
+          "raw": {
+            "seoul": 1136,
+            "modu": 60855,
+            "aihub": 159908
+          },
+          "per_million": {
+            "seoul": 4747.8,
+            "modu": 2110.0,
+            "aihub": 1068.1
+          },
+          "ratio": 4.45,
+          "shared_top100": false
+        },
+        {
+          "form": "응",
+          "pos": "IC",
+          "raw": {
+            "seoul": 111,
+            "modu": 59543,
+            "aihub": 294097
+          },
+          "per_million": {
+            "seoul": 463.9,
+            "modu": 2064.5,
+            "aihub": 1964.4
+          },
+          "ratio": 4.45,
+          "shared_top100": false
+        },
+        {
+          "form": "내",
+          "pos": "NP",
+          "raw": {
+            "seoul": 310,
+            "modu": 149947,
+            "aihub": 750961
+          },
+          "per_million": {
+            "seoul": 1295.6,
+            "modu": 5199.0,
+            "aihub": 5015.9
+          },
+          "ratio": 4.01,
+          "shared_top100": false
+        },
+        {
+          "form": "친구들",
+          "pos": "NNG",
+          "raw": {
+            "seoul": 590,
+            "modu": 31528,
+            "aihub": 96777
+          },
+          "per_million": {
+            "seoul": 2465.8,
+            "modu": 1093.1,
+            "aihub": 646.4
+          },
+          "ratio": 3.81,
+          "shared_top100": false
+        },
+        {
+          "form": "인제",
+          "pos": "MAG",
+          "raw": {
+            "seoul": 1142,
+            "modu": 61838,
+            "aihub": 187883
+          },
+          "per_million": {
+            "seoul": 4772.9,
+            "modu": 2144.0,
+            "aihub": 1254.9
+          },
+          "ratio": 3.8,
+          "shared_top100": false
+        }
+      ]
+    },
+    "morpheme": {
+      "totals": {
+        "seoul": 406402,
+        "modu": 52087130,
+        "aihub": 274213128
+      },
+      "distinct": {
+        "seoul": 13187,
+        "modu": 144380,
+        "aihub": 667928
+      },
+      "all_three_shared_top": {
+        "100": 78,
+        "1000": 710
+      },
+      "pairs": {
+        "seoul/modu": {
+          "distribution_overlap_pct": 78.5,
+          "shared_top": {
+            "100": 81,
+            "1000": 773
+          }
+        },
+        "seoul/aihub": {
+          "distribution_overlap_pct": 74.49,
+          "shared_top": {
+            "100": 79,
+            "1000": 761
+          }
+        },
+        "modu/aihub": {
+          "distribution_overlap_pct": 84.99,
+          "shared_top": {
+            "100": 94,
+            "1000": 829
+          }
+        }
+      },
+      "similar_examples": [
+        {
+          "form": "가",
+          "pos": "JKS",
+          "raw": {
+            "seoul": 5607,
+            "modu": 735714,
+            "aihub": 3785610
+          },
+          "per_million": {
+            "seoul": 13796.7,
+            "modu": 14124.7,
+            "aihub": 13805.4
+          },
+          "ratio": 1.02,
+          "shared_top100": true
+        },
+        {
+          "form": "ㄴ",
+          "pos": "ETM",
+          "raw": {
+            "seoul": 4421,
+            "modu": 573976,
+            "aihub": 3116862
+          },
+          "per_million": {
+            "seoul": 10878.4,
+            "modu": 11019.5,
+            "aihub": 11366.6
+          },
+          "ratio": 1.04,
+          "shared_top100": true
+        },
+        {
+          "form": "았",
+          "pos": "EP",
+          "raw": {
+            "seoul": 3528,
+            "modu": 455673,
+            "aihub": 2518016
+          },
+          "per_million": {
+            "seoul": 8681.1,
+            "modu": 8748.3,
+            "aihub": 9182.7
+          },
+          "ratio": 1.06,
+          "shared_top100": true
+        },
+        {
+          "form": "면",
+          "pos": "EC",
+          "raw": {
+            "seoul": 2475,
+            "modu": 332889,
+            "aihub": 1621039
+          },
+          "per_million": {
+            "seoul": 6090.0,
+            "modu": 6391.0,
+            "aihub": 5911.6
+          },
+          "ratio": 1.08,
+          "shared_top100": true
+        },
+        {
+          "form": "에",
+          "pos": "JKB",
+          "raw": {
+            "seoul": 6423,
+            "modu": 816331,
+            "aihub": 4008423
+          },
+          "per_million": {
+            "seoul": 15804.5,
+            "modu": 15672.4,
+            "aihub": 14617.9
+          },
+          "ratio": 1.08,
+          "shared_top100": true
+        },
+        {
+          "form": "이",
+          "pos": "JKS",
+          "raw": {
+            "seoul": 7695,
+            "modu": 1031289,
+            "aihub": 4994952
+          },
+          "per_million": {
+            "seoul": 18934.5,
+            "modu": 19799.3,
+            "aihub": 18215.6
+          },
+          "ratio": 1.09,
+          "shared_top100": true
+        },
+        {
+          "form": "그",
+          "pos": "MM",
+          "raw": {
+            "seoul": 1541,
+            "modu": 214099,
+            "aihub": 1021230
+          },
+          "per_million": {
+            "seoul": 3791.8,
+            "modu": 4110.4,
+            "aihub": 3724.2
+          },
+          "ratio": 1.1,
+          "shared_top100": true
+        },
+        {
+          "form": "아니",
+          "pos": "VCN",
+          "raw": {
+            "seoul": 1233,
+            "modu": 143021,
+            "aihub": 754694
+          },
+          "per_million": {
+            "seoul": 3033.9,
+            "modu": 2745.8,
+            "aihub": 2752.2
+          },
+          "ratio": 1.1,
+          "shared_top100": true
+        }
+      ],
+      "different_examples": [
+        {
+          "form": "에",
+          "pos": "IC",
+          "raw": {
+            "seoul": 1313,
+            "modu": 13152,
+            "aihub": 34483
+          },
+          "per_million": {
+            "seoul": 3230.8,
+            "modu": 252.5,
+            "aihub": 125.8
+          },
+          "ratio": 25.69,
+          "shared_top100": false
+        },
+        {
+          "form": "네",
+          "pos": "IC",
+          "raw": {
+            "seoul": 4191,
+            "modu": 29060,
+            "aihub": 254861
+          },
+          "per_million": {
+            "seoul": 10312.4,
+            "modu": 557.9,
+            "aihub": 929.4
+          },
+          "ratio": 18.48,
+          "shared_top100": false
+        },
+        {
+          "form": "예",
+          "pos": "IC",
+          "raw": {
+            "seoul": 1492,
+            "modu": 12603,
+            "aihub": 109521
+          },
+          "per_million": {
+            "seoul": 3671.2,
+            "modu": 242.0,
+            "aihub": 399.4
+          },
+          "ratio": 15.17,
+          "shared_top100": false
+        },
+        {
+          "form": "야",
+          "pos": "EF",
+          "raw": {
+            "seoul": 128,
+            "modu": 110143,
+            "aihub": 926970
+          },
+          "per_million": {
+            "seoul": 315.0,
+            "modu": 2114.6,
+            "aihub": 3380.5
+          },
+          "ratio": 10.73,
+          "shared_top100": false
+        },
+        {
+          "form": "나",
+          "pos": "NP",
+          "raw": {
+            "seoul": 407,
+            "modu": 340181,
+            "aihub": 1744326
+          },
+          "per_million": {
+            "seoul": 1001.5,
+            "modu": 6531.0,
+            "aihub": 6361.2
+          },
+          "ratio": 6.52,
+          "shared_top100": false
+        },
+        {
+          "form": "죠",
+          "pos": "EF",
+          "raw": {
+            "seoul": 1647,
+            "modu": 32902,
+            "aihub": 293438
+          },
+          "per_million": {
+            "seoul": 4052.6,
+            "modu": 631.7,
+            "aihub": 1070.1
+          },
+          "ratio": 6.42,
+          "shared_top100": false
+        },
+        {
+          "form": "아",
+          "pos": "EF",
+          "raw": {
+            "seoul": 447,
+            "modu": 297107,
+            "aihub": 1351481
+          },
+          "per_million": {
+            "seoul": 1099.9,
+            "modu": 5704.0,
+            "aihub": 4928.6
+          },
+          "ratio": 5.19,
+          "shared_top100": false
+        },
+        {
+          "form": "그러니까",
+          "pos": "MAJ",
+          "raw": {
+            "seoul": 1136,
+            "modu": 60855,
+            "aihub": 159911
+          },
+          "per_million": {
+            "seoul": 2795.3,
+            "modu": 1168.3,
+            "aihub": 583.2
+          },
+          "ratio": 4.79,
+          "shared_top100": false
+        },
+        {
+          "form": "어",
+          "pos": "EF",
+          "raw": {
+            "seoul": 633,
+            "modu": 246561,
+            "aihub": 1927045
+          },
+          "per_million": {
+            "seoul": 1557.6,
+            "modu": 4733.6,
+            "aihub": 7027.5
+          },
+          "ratio": 4.51,
+          "shared_top100": false
+        },
+        {
+          "form": "지",
+          "pos": "EF",
+          "raw": {
+            "seoul": 333,
+            "modu": 141523,
+            "aihub": 982952
+          },
+          "per_million": {
+            "seoul": 819.4,
+            "modu": 2717.0,
+            "aihub": 3584.6
+          },
+          "ratio": 4.37,
+          "shared_top100": false
+        },
+        {
+          "form": "인제",
+          "pos": "MAG",
+          "raw": {
+            "seoul": 1142,
+            "modu": 61842,
+            "aihub": 187927
+          },
+          "per_million": {
+            "seoul": 2810.0,
+            "modu": 1187.3,
+            "aihub": 685.3
+          },
+          "ratio": 4.1,
+          "shared_top100": false
+        },
+        {
+          "form": "제",
+          "pos": "NP",
+          "raw": {
+            "seoul": 1384,
+            "modu": 62602,
+            "aihub": 242250
+          },
+          "per_million": {
+            "seoul": 3405.5,
+            "modu": 1201.9,
+            "aihub": 883.4
+          },
+          "ratio": 3.85,
+          "shared_top100": false
+        }
+      ]
+    }
+  }
+}

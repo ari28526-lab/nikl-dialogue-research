@@ -1,0 +1,33 @@
+{
+  "status": "passed",
+  "scope": "full",
+  "contract": {
+    "version": "bareun340_20261105",
+    "catalog": "ada24a657a450653b82118b0b410b98ca878cb36a9b8469abaffcc376234db06",
+    "forms": "d698995751f7d3010a46532d118bb778881a6b47e8ade09831f080bdedd44d56",
+    "builder": "b083e9954bbe0eac4d223ed555b7664e3a93b1989e3439babed9a58853a00835",
+    "frequency_rules": "a2a3be47f67d46f2db1ad6c036a0a1df846d4648f3de85174f20c853e13cc163",
+    "dictionary": "0c70c33a97b952c442574b6cbcb04e92ec5a10d48383747cdfa829fd568fe8ea",
+    "aihub_binding": "ba11bfd8ab348a7151129ea59f0b58c87ede50f74c5eb2f7d3248c1dce455f97"
+  },
+  "totals": [
+    [
+      "modu",
+      5157997,
+      5103182,
+      52087130,
+      28841679,
+      1608845,
+      27646001
+    ],
+    [
+      "seoul",
+      128313,
+      59504,
+      406402,
+      239269,
+      12731,
+      234409
+    ]
+  ]
+}

@@ -81,12 +81,15 @@ def register(catalog, version, root, audit_path, dictionary, dictionary_receipt)
     return release
 
 
-def selected_source(catalog, version, corpus, source):
-    release = read(catalog)['releases'][version]
+def checked_release(release):
     root = Path(release['root'])
     if (sha(root / 'FULL_FINAL.json') != release['final_sha256']
             or sha(release['audit']) != release['audit_sha256']):
         raise ValueError('Selected release completion or audit changed')
+    return root
+
+
+def source_from_release(release, root, corpus, source):
     reference = release['sources'][corpus][source]
     receipt_path = child(root, reference['receipt'])
     if sha(receipt_path) != reference['sha256']:
@@ -99,10 +102,15 @@ def selected_source(catalog, version, corpus, source):
         raise ValueError('Selected discourse changed')
     with gzip.open(path, 'rt', encoding='utf-8') as stream:
         documents = json.load(stream)
-    return release, documents if isinstance(documents, list) else [documents]
+    return documents if isinstance(documents, list) else [documents]
 
 
-def dictionary_groups(release, lemma, pos=None, target_id=None):
+def selected_source(catalog, version, corpus, source):
+    release = read(catalog)['releases'][version]
+    return release, source_from_release(release, checked_release(release), corpus, source)
+
+
+def checked_dictionary(release):
     receipt_path = release['dictionary_receipt']
     if sha(receipt_path) != release['dictionary_receipt_sha256']:
         raise ValueError('Dictionary receipt changed')
@@ -113,6 +121,11 @@ def dictionary_groups(release, lemma, pos=None, target_id=None):
     if (path.stat().st_size != receipt['bytes']
             or path.stat().st_mtime_ns != release['dictionary_mtime_ns']):
         raise ValueError('Dictionary size changed')
+    return path
+
+
+def dictionary_groups(release, lemma, pos=None, target_id=None):
+    path = checked_dictionary(release)
     forms = [lemma]
     if pos in {'VV', 'VA', 'VX', 'VCP', 'VCN', 'XSV', 'XSA'} and not lemma.endswith('다'):
         forms.append(lemma + '다')
