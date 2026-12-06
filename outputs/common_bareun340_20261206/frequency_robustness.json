@@ -1,0 +1,440 @@
+{
+  "analysis_label": "서울·모두 바른 3.4 공통 분석판 · AI Hub 기존 로컬 바른판",
+  "frequency_sha256": "189932adf9526a352d68f939c38a13705ece16d8436a2c5f4889d0189e9d3c94",
+  "within_pos": [
+    {
+      "unit": "word",
+      "pos": "NNG",
+      "totals": {
+        "seoul": 58808,
+        "modu": 7283591,
+        "aihub": 39185491
+      },
+      "overlap_pct": {
+        "seoul/modu": 62.07,
+        "seoul/aihub": 58.14,
+        "modu/aihub": 75.93
+      }
+    },
+    {
+      "unit": "word",
+      "pos": "VV",
+      "totals": {
+        "seoul": 40784,
+        "modu": 5241177,
+        "aihub": 28899697
+      },
+      "overlap_pct": {
+        "seoul/modu": 81.38,
+        "seoul/aihub": 79.63,
+        "modu/aihub": 87.12
+      }
+    },
+    {
+      "unit": "word",
+      "pos": "NP",
+      "totals": {
+        "seoul": 11392,
+        "modu": 1683145,
+        "aihub": 9397138
+      },
+      "overlap_pct": {
+        "seoul/modu": 65.25,
+        "seoul/aihub": 60.47,
+        "modu/aihub": 89.86
+      }
+    },
+    {
+      "unit": "word",
+      "pos": "IC",
+      "totals": {
+        "seoul": 22372,
+        "modu": 1515313,
+        "aihub": 7144154
+      },
+      "overlap_pct": {
+        "seoul/modu": 63.4,
+        "seoul/aihub": 62.1,
+        "modu/aihub": 78.76
+      }
+    },
+    {
+      "unit": "morpheme",
+      "pos": "NNG",
+      "totals": {
+        "seoul": 62758,
+        "modu": 8017681,
+        "aihub": 43372495
+      },
+      "overlap_pct": {
+        "seoul/modu": 63.69,
+        "seoul/aihub": 61.18,
+        "modu/aihub": 77.94
+      }
+    },
+    {
+      "unit": "morpheme",
+      "pos": "JKS",
+      "totals": {
+        "seoul": 13415,
+        "modu": 1780888,
+        "aihub": 8832527
+      },
+      "overlap_pct": {
+        "seoul/modu": 99.41,
+        "seoul/aihub": 98.9,
+        "modu/aihub": 98.43
+      }
+    },
+    {
+      "unit": "morpheme",
+      "pos": "EP",
+      "totals": {
+        "seoul": 10606,
+        "modu": 1208185,
+        "aihub": 6959153
+      },
+      "overlap_pct": {
+        "seoul/modu": 90.94,
+        "seoul/aihub": 91.79,
+        "modu/aihub": 95.78
+      }
+    },
+    {
+      "unit": "morpheme",
+      "pos": "EF",
+      "totals": {
+        "seoul": 16008,
+        "modu": 2188402,
+        "aihub": 15117398
+      },
+      "overlap_pct": {
+        "seoul/modu": 58.87,
+        "seoul/aihub": 58.01,
+        "modu/aihub": 82.12
+      }
+    }
+  ],
+  "aihub": [
+    {
+      "scope": "dataset",
+      "key": "109",
+      "label": "일반남녀 자유대화",
+      "morphemes": 35604861,
+      "frequency": {
+        "말/NNG": 106335,
+        "마을/NNG": 1240,
+        "네/IC": 17936,
+        "인제/IC": 1,
+        "가/JKS": 465429
+      },
+      "per_million": {
+        "말/NNG": 2986.53,
+        "마을/NNG": 34.83,
+        "네/IC": 503.75,
+        "인제/IC": 0.03,
+        "가/JKS": 13072.06
+      }
+    },
+    {
+      "scope": "dataset",
+      "key": "118",
+      "label": "강원도 방언",
+      "morphemes": 21152955,
+      "frequency": {
+        "말/NNG": 57299,
+        "마을/NNG": 862,
+        "네/IC": 16445,
+        "인제/IC": 856,
+        "가/JKS": 304791
+      },
+      "per_million": {
+        "말/NNG": 2708.79,
+        "마을/NNG": 40.75,
+        "네/IC": 777.43,
+        "인제/IC": 40.47,
+        "가/JKS": 14408.91
+      }
+    },
+    {
+      "scope": "dataset",
+      "key": "119",
+      "label": "경상도 방언",
+      "morphemes": 35280918,
+      "frequency": {
+        "말/NNG": 67784,
+        "마을/NNG": 720,
+        "네/IC": 19189,
+        "인제/IC": 7279,
+        "가/JKS": 492885
+      },
+      "per_million": {
+        "말/NNG": 1921.27,
+        "마을/NNG": 20.41,
+        "네/IC": 543.89,
+        "인제/IC": 206.32,
+        "가/JKS": 13970.3
+      }
+    },
+    {
+      "scope": "dataset",
+      "key": "120",
+      "label": "전라도 방언",
+      "morphemes": 32242577,
+      "frequency": {
+        "말/NNG": 72134,
+        "마을/NNG": 892,
+        "네/IC": 7818,
+        "인제/IC": 10979,
+        "가/JKS": 480867
+      },
+      "per_million": {
+        "말/NNG": 2237.23,
+        "마을/NNG": 27.67,
+        "네/IC": 242.47,
+        "인제/IC": 340.51,
+        "가/JKS": 14914.04
+      }
+    },
+    {
+      "scope": "dataset",
+      "key": "121",
+      "label": "제주도 방언",
+      "morphemes": 31118641,
+      "frequency": {
+        "말/NNG": 80057,
+        "마을/NNG": 1468,
+        "네/IC": 7144,
+        "인제/IC": 231,
+        "가/JKS": 345248
+      },
+      "per_million": {
+        "말/NNG": 2572.64,
+        "마을/NNG": 47.17,
+        "네/IC": 229.57,
+        "인제/IC": 7.42,
+        "가/JKS": 11094.57
+      }
+    },
+    {
+      "scope": "dataset",
+      "key": "122",
+      "label": "충청도 방언",
+      "morphemes": 36950669,
+      "frequency": {
+        "말/NNG": 66524,
+        "마을/NNG": 1002,
+        "네/IC": 12541,
+        "인제/IC": 12267,
+        "가/JKS": 557554
+      },
+      "per_million": {
+        "말/NNG": 1800.35,
+        "마을/NNG": 27.12,
+        "네/IC": 339.4,
+        "인제/IC": 331.98,
+        "가/JKS": 15089.14
+      }
+    },
+    {
+      "scope": "dataset",
+      "key": "130",
+      "label": "한국인 대화음성",
+      "morphemes": 45379847,
+      "frequency": {
+        "말/NNG": 76303,
+        "마을/NNG": 3007,
+        "네/IC": 20200,
+        "인제/IC": 746,
+        "가/JKS": 598821
+      },
+      "per_million": {
+        "말/NNG": 1681.43,
+        "마을/NNG": 66.26,
+        "네/IC": 445.13,
+        "인제/IC": 16.44,
+        "가/JKS": 13195.75
+      }
+    },
+    {
+      "scope": "dataset",
+      "key": "71517",
+      "label": "중·노년 강원·경상",
+      "morphemes": 4253845,
+      "frequency": {
+        "말/NNG": 3491,
+        "마을/NNG": 75,
+        "네/IC": 1460,
+        "인제/IC": 368,
+        "가/JKS": 66569
+      },
+      "per_million": {
+        "말/NNG": 820.67,
+        "마을/NNG": 17.63,
+        "네/IC": 343.22,
+        "인제/IC": 86.51,
+        "가/JKS": 15649.14
+      }
+    },
+    {
+      "scope": "dataset",
+      "key": "71558",
+      "label": "중·노년 충청·전라·제주",
+      "morphemes": 4238811,
+      "frequency": {
+        "말/NNG": 5500,
+        "마을/NNG": 208,
+        "네/IC": 631,
+        "인제/IC": 573,
+        "가/JKS": 64134
+      },
+      "per_million": {
+        "말/NNG": 1297.53,
+        "마을/NNG": 49.07,
+        "네/IC": 148.86,
+        "인제/IC": 135.18,
+        "가/JKS": 15130.19
+      }
+    },
+    {
+      "scope": "dataset",
+      "key": "71631",
+      "label": "성인 감정 자유대화",
+      "morphemes": 27990004,
+      "frequency": {
+        "말/NNG": 49277,
+        "마을/NNG": 935,
+        "네/IC": 151497,
+        "인제/IC": 4984,
+        "가/JKS": 409312
+      },
+      "per_million": {
+        "말/NNG": 1760.52,
+        "마을/NNG": 33.4,
+        "네/IC": 5412.54,
+        "인제/IC": 178.06,
+        "가/JKS": 14623.51
+      }
+    },
+    {
+      "scope": "region",
+      "key": "",
+      "label": "방언권 미지정",
+      "morphemes": 108974712,
+      "frequency": {
+        "말/NNG": 231915,
+        "마을/NNG": 5182,
+        "네/IC": 189633,
+        "인제/IC": 5731,
+        "가/JKS": 1473562
+      },
+      "per_million": {
+        "말/NNG": 2128.15,
+        "마을/NNG": 47.55,
+        "네/IC": 1740.16,
+        "인제/IC": 52.59,
+        "가/JKS": 13522.05
+      }
+    },
+    {
+      "scope": "region",
+      "key": "강원",
+      "label": "강원",
+      "morphemes": 22863693,
+      "frequency": {
+        "말/NNG": 58687,
+        "마을/NNG": 896,
+        "네/IC": 17086,
+        "인제/IC": 1019,
+        "가/JKS": 330291
+      },
+      "per_million": {
+        "말/NNG": 2566.82,
+        "마을/NNG": 39.19,
+        "네/IC": 747.3,
+        "인제/IC": 44.57,
+        "가/JKS": 14446.09
+      }
+    },
+    {
+      "scope": "region",
+      "key": "경상",
+      "label": "경상",
+      "morphemes": 37824025,
+      "frequency": {
+        "말/NNG": 69887,
+        "마을/NNG": 761,
+        "네/IC": 20008,
+        "인제/IC": 7484,
+        "가/JKS": 533954
+      },
+      "per_million": {
+        "말/NNG": 1847.69,
+        "마을/NNG": 20.12,
+        "네/IC": 528.98,
+        "인제/IC": 197.86,
+        "가/JKS": 14116.79
+      }
+    },
+    {
+      "scope": "region",
+      "key": "전라",
+      "label": "전라",
+      "morphemes": 34345177,
+      "frequency": {
+        "말/NNG": 75484,
+        "마을/NNG": 1035,
+        "네/IC": 8150,
+        "인제/IC": 11231,
+        "가/JKS": 514863
+      },
+      "per_million": {
+        "말/NNG": 2197.8,
+        "마을/NNG": 30.14,
+        "네/IC": 237.3,
+        "인제/IC": 327.0,
+        "가/JKS": 14990.84
+      }
+    },
+    {
+      "scope": "region",
+      "key": "제주",
+      "label": "제주",
+      "morphemes": 31547164,
+      "frequency": {
+        "말/NNG": 80519,
+        "마을/NNG": 1483,
+        "네/IC": 7195,
+        "인제/IC": 231,
+        "가/JKS": 349469
+      },
+      "per_million": {
+        "말/NNG": 2552.34,
+        "마을/NNG": 47.01,
+        "네/IC": 228.07,
+        "인제/IC": 7.32,
+        "가/JKS": 11077.67
+      }
+    },
+    {
+      "scope": "region",
+      "key": "충청",
+      "label": "충청",
+      "morphemes": 38658357,
+      "frequency": {
+        "말/NNG": 68212,
+        "마을/NNG": 1052,
+        "네/IC": 12789,
+        "인제/IC": 12588,
+        "가/JKS": 583471
+      },
+      "per_million": {
+        "말/NNG": 1764.48,
+        "마을/NNG": 27.21,
+        "네/IC": 330.82,
+        "인제/IC": 325.62,
+        "가/JKS": 15093.01
+      }
+    }
+  ]
+}
