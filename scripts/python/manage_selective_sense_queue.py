@@ -51,12 +51,7 @@ def priority(case):
     return 4, 'review_remaining'
 
 
-def init(folder, pools, ledger, hours):
-    if hours <= 0:
-        raise ValueError('Queue duration must be positive')
-    base = read(ledger)
-    seen = {row['occurrence_id'] for row in base['cases']}
-    seen_pool = {json.loads(row['evidence']).get('case_id') for row in base['cases']}
+def ordered_cases(pools, seen, seen_pool):
     by_priority = defaultdict(lambda: defaultdict(deque))
     for path in pools:
         for case in read(path):
@@ -74,6 +69,16 @@ def init(folder, pools, ledger, hours):
             for corpus in ('seoul', 'modu', 'aihub'):
                 if lanes[corpus]:
                     ordered.append(lanes[corpus].popleft())
+    return ordered
+
+
+def init(folder, pools, ledger, hours):
+    if hours <= 0:
+        raise ValueError('Queue duration must be positive')
+    base = read(ledger)
+    seen = {row['occurrence_id'] for row in base['cases']}
+    seen_pool = {json.loads(row['evidence']).get('case_id') for row in base['cases']}
+    ordered = ordered_cases(pools, seen, seen_pool)
     folder.mkdir(parents=True, exist_ok=False)
     (folder/'decisions').mkdir()
     save(folder/'baseline_ledger.json', base)
@@ -86,8 +91,15 @@ def init(folder, pools, ledger, hours):
     return manifest
 
 
-def state(folder):
+def load_queue(folder):
     queue = read(folder/'queue.json')
+    for path in sorted((folder/'extensions').glob('*.json')):
+        queue.extend(read(path))
+    return queue
+
+
+def state(folder):
+    queue = load_queue(folder)
     manifest = read(folder/'manifest.json')
     receipts = sorted((folder/'decisions').glob('*.json'))
     records = [read(p) for p in receipts]
@@ -95,6 +107,32 @@ def state(folder):
     pending = [e for e in queue if e['id'] not in finished]
     expired = datetime.now(timezone.utc) >= datetime.fromisoformat(manifest['deadline_utc'])
     return manifest, pending, records, expired
+
+
+def extend(folder, pools):
+    _, pending, _, expired = state(folder)
+    if expired or pending:
+        raise ValueError('Refill is allowed only after the queue empties and before the deadline')
+    queue = load_queue(folder)
+    base = read(folder/'baseline_ledger.json')['cases']
+    seen = {e['occurrence_id'] for e in queue} | {e['occurrence_id'] for e in base}
+    extra = ordered_cases(pools, seen, set())
+    if not extra:
+        return dict(added=0, corpus_counts={})
+    extensions = folder/'extensions'
+    extensions.mkdir(exist_ok=True)
+    sequence = len(list(extensions.glob('*.json'))) + 1
+    for ordinal, item in enumerate(extra, 1):
+        item['id'] = f'R{sequence:03d}{ordinal:04d}'
+    path = extensions/f'{sequence:03d}.json'
+    temporary = path.with_suffix('.tmp')
+    if temporary.exists():
+        if read(temporary) != extra:
+            raise ValueError('An incomplete refill differs from these candidates')
+    else:
+        save(temporary, extra)
+    temporary.rename(path)
+    return dict(added=len(extra), corpus_counts=dict(Counter(e['case']['corpus'] for e in extra)))
 
 
 def record_window(folder, path):
@@ -144,6 +182,8 @@ def main():
     seed.add_argument('ledger', type=Path)
     seed.add_argument('pools', type=Path, nargs='+')
     seed.add_argument('--hours', type=float, default=48)
+    refill = subs.add_parser('extend')
+    refill.add_argument('pools', type=Path, nargs='+')
     nxt = subs.add_parser('next')
     nxt.add_argument('--limit', type=int, choices=range(1,37), default=12)
     nxt.add_argument('--output', type=Path)
@@ -156,6 +196,8 @@ def main():
     folder = args.folder
     if args.action == 'init':
         print(encode(init(folder,args.pools,args.ledger,args.hours)))
+    elif args.action == 'extend':
+        print(encode(extend(folder,args.pools)))
     elif args.action == 'record':
         print(record_window(folder,args.records))
     else:
@@ -171,6 +213,7 @@ def main():
             save(args.output,dict(cases=base+records))
         else:
             print(encode(dict(manifest=manifest,expired=expired,pending=len(pending),new_reviewed=len(records),
+                              total_queued=len(pending)+len(records),
                               decisions=dict(Counter(r['status'] for r in records)))))
 
 
